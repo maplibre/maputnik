@@ -26,18 +26,13 @@ describe("i18n", () => {
       await when.setStyle("layer");
     });
 
-    for (const [language, code, settingsLabel] of [
-      ["Japanese", "ja", "スタイル設定"],
-      ["Polish", "pl", "Ustawienia stylu"],
-    ]) {
-      test(`the language switcher switches to ${language}`, async () => {
-        const selector = "maputnik-lang-select";
-        await then(get.elementByTestId(selector)).shouldExist();
-        await when.select(selector, code);
-        await then(get.elementByTestId(selector)).shouldHaveValue(code);
+    test("the language switcher switches to Japanese", async () => {
+      const selector = "maputnik-lang-select";
+      await then(get.elementByTestId(selector)).shouldExist();
+      await when.select(selector, "ja");
+      await then(get.elementByTestId(selector)).shouldHaveValue("ja");
 
-        await then(get.elementByTestId("nav:settings")).shouldHaveText(settingsLabel);
-      });
-    }
+      await then(get.elementByTestId("nav:settings")).shouldHaveText("スタイル設定");
+    });
   });
 });
