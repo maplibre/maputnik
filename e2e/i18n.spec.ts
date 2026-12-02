@@ -9,14 +9,23 @@ describe("i18n", () => {
     await when.setStyle("both");
   });
 
+  const ensureLanguageSelectVisible = async () => {
+    const langSelect = get.elementByTestId("maputnik-lang-select");
+    if (!(await langSelect.isVisible())) {
+      await when.click("nav:menu");
+    }
+  };
+
   describe("language detector", () => {
     test("English", async () => {
       await when.visit("?lng=en");
+      await ensureLanguageSelectVisible();
       await then(get.elementByTestId("maputnik-lang-select")).shouldHaveValue("en");
     });
 
     test("Japanese", async () => {
       await when.visit("?lng=ja");
+      await ensureLanguageSelectVisible();
       await then(get.elementByTestId("maputnik-lang-select")).shouldHaveValue("ja");
     });
   });
@@ -28,6 +37,7 @@ describe("i18n", () => {
 
     test("the language switcher switches to Japanese", async () => {
       const selector = "maputnik-lang-select";
+      await ensureLanguageSelectVisible();
       await then(get.elementByTestId(selector)).shouldExist();
       await when.select(selector, "ja");
       await then(get.elementByTestId(selector)).shouldHaveValue("ja");
