@@ -160,9 +160,9 @@ export class MaputnikDriver {
 
       await this.helper.when.visit(url.toString());
 
-      const toolbarLink = this.helper.get.elementByTestId("toolbar:link");
-      await toolbarLink.scrollIntoViewIfNeeded();
-      await this.then(toolbarLink).shouldBeVisible();
+      const toolbarOpen = this.helper.get.elementByTestId("nav:open");
+      await toolbarOpen.scrollIntoViewIfNeeded();
+      await this.then(toolbarOpen).shouldBeVisible();
     },
 
     openASecondStyleWithDifferentZoomAndCenter: async () => {
