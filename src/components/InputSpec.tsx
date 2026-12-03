@@ -110,12 +110,15 @@ export class InputSpec extends React.Component<InputSpecProps> {
             />;
           }
         }
-      case "numberArray": return (
+      case "numberArray":
+      case "padding": return (
         <InputDynamicArray
           {...commonProps as InputDynamicArrayProps}
           fieldSpec={this.props.fieldSpec}
           type="number"
           value={(Array.isArray(this.props.value) ? this.props.value : [this.props.value]) as (string | number | undefined)[]}
+          // padding takes one to four values
+          maxLength={this.props.fieldSpec.type === "padding" ? 4 : undefined}
         />
       );
       case "colorArray": return (
@@ -124,14 +127,6 @@ export class InputSpec extends React.Component<InputSpecProps> {
           fieldSpec={this.props.fieldSpec}
           type="color"
           value={(Array.isArray(this.props.value) ? this.props.value : [this.props.value]) as (string | number | undefined)[]}
-        />
-      );
-      case "padding": return (
-        <InputArray
-          {...commonProps as InputArrayProps}
-          type="number"
-          value={(Array.isArray(this.props.value) ? this.props.value : [this.props.value]) as (string | number | undefined)[]}
-          length={4}
         />
       );
       default:

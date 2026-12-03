@@ -16,6 +16,8 @@ export type InputDynamicArrayProps = {
   value?: (string | number | undefined)[]
   type?: "url" | "number" | "enum" | "string" | "color"
   default?: (string | number | undefined)[]
+  /** Hide the "Add value" button once the array has this many values */
+  maxLength?: number
   onChange?(values: (string | number | undefined)[] | undefined): unknown
   style?: object
   fieldSpec?: {
@@ -130,12 +132,14 @@ class InputDynamicArrayInternal extends React.Component<InputDynamicArrayInterna
     return (
       <div className="maputnik-array">
         {inputs}
-        <InputButton
-          className="maputnik-array-add-value"
-          onClick={this.addValue}
-        >
-          {t("Add value")}
-        </InputButton>
+        {(this.props.maxLength === undefined || this.values.length < this.props.maxLength) &&
+          <InputButton
+            className="maputnik-array-add-value"
+            onClick={this.addValue}
+          >
+            {t("Add value")}
+          </InputButton>
+        }
       </div>
     );
   }

@@ -416,6 +416,8 @@ export class MaputnikDriver {
 
     jsonEditorErrors: (selector: string) => this.helper.get.elementByTestId(selector).locator(".cm-lint-marker-error"),
 
+    propertyArrayAddButton: (selector: string) => this.helper.get.elementByTestId(selector).locator(".maputnik-array-add-value"),
+
     styleFromLocalStorage: () => this.helper.query(() => this.readStoredStyle()),
 
     fixture: (name: string) => this.helper.readFixture(name),

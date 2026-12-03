@@ -207,6 +207,27 @@ describe("layers list", () => {
       await when.click("field-doc-button-Rotate", 0);
       await then(get.elementByTestId("spec-field-doc")).shouldNotBeVisible();
     });
+
+    test("should save a single icon-padding value", async () => {
+      const id = await when.modal.fillLayers({ type: "symbol", layer: "example" });
+
+      await when.setValueToPropertyArray("spec-field:icon-padding", "5");
+
+      await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+        layers: [{ id, layout: { "icon-padding": [5] } }],
+      });
+    });
+
+    test("should not offer a fifth icon-padding value", async () => {
+      await when.modal.fillLayers({ type: "symbol", layer: "example" });
+
+      await when.setValueToPropertyArray("spec-field:icon-padding", "1");
+      await when.addValueToPropertyArray("spec-field:icon-padding", "2");
+      await when.addValueToPropertyArray("spec-field:icon-padding", "3");
+      await when.addValueToPropertyArray("spec-field:icon-padding", "4");
+
+      await then(get.propertyArrayAddButton("spec-field:icon-padding")).shouldNotExist();
+    });
   });
 
   describe("raster", () => {
