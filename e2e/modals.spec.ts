@@ -1,4 +1,4 @@
-import { test, expect, describe, beforeEach } from "./utils/fixtures";
+import { test, expect, describe, beforeEach, currentPage } from "./utils/fixtures";
 import { MaputnikDriver } from "./maputnik-driver";
 import tokens from "../src/config/tokens.json" with { type: "json" };
 
@@ -93,6 +93,33 @@ describe("modals", () => {
       await when.setStyle("mbgljs_renderer");
       await when.typeKeys("!");
       await then(get.elementByTestId("modal:debug.max-zoom")).shouldBeVisible();
+    });
+  });
+
+  describe("maplibre settings and responsive toolbar menu", () => {
+    beforeEach(async () => {
+      await when.setStyle("zoom_7_center_0_51");
+    });
+
+    test("shows all toolbar buttons on wide screens and opens Maplibre Settings directly", async () => {
+      await currentPage().setViewportSize({ width: 1600, height: 720 });
+      await then(get.elementByTestId("nav:menu")).shouldNotExist();
+      await when.click("nav:maplibre-settings");
+      await then(get.elementByTestId("modal:debug")).shouldExist();
+      await then(get.element(".maputnik-modal-header-title")).shouldHaveText("Maplibre Settings");
+    });
+
+    test("moves lower-priority buttons into the overflow menu on narrower screens", async () => {
+      await currentPage().setViewportSize({ width: 800, height: 720 });
+      await then(get.elementByTestId("nav:menu")).shouldBeVisible();
+      await then(get.elementByTestId("nav:open")).shouldBeVisible();
+      await then(get.elementByTestId("nav:maplibre-settings")).shouldNotExist();
+
+      await when.click("nav:menu");
+      await then(get.elementByTestId("nav:menu-dropdown")).shouldBeVisible();
+      await when.click("nav:maplibre-settings");
+      await then(get.elementByTestId("modal:debug")).shouldExist();
+      await then(get.elementByTestId("nav:menu-dropdown")).shouldNotExist();
     });
   });
 
