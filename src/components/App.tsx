@@ -119,6 +119,8 @@ type AppState = {
       lng: number,
       lat: number,
     },
+    bearing?: number,
+    pitch?: number,
     _from: "map" | "app"
   },
   maplibreGlDebugOptions: Partial<MapOptions> & {
@@ -710,6 +712,8 @@ export class App extends React.Component<any, AppState> {
       lng: number,
       lat: number,
     },
+    bearing?: number,
+    pitch?: number,
     _from: "map" | "app"
   }) => {
     this.setState({
@@ -973,6 +977,7 @@ export class App extends React.Component<any, AppState> {
       />
       <ModalSettings
         mapStyle={this.state.mapStyle}
+        mapView={this.state.mapView}
         onStyleChanged={this.onStyleChanged}
         onChangeMetadataProperty={this.onChangeMetadataProperty}
         isOpen={this.state.isOpen.settings}

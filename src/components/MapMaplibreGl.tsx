@@ -69,7 +69,7 @@ type MapMaplibreGlInternalProps = {
     showOverdrawInspector?: boolean
   }
   replaceAccessTokens(mapStyle: StyleSpecification): StyleSpecification
-  onChange(value: {center: LngLat, zoom: number, _from: "map" | "app"}): unknown
+  onChange(value: {center: LngLat, zoom: number, bearing: number, pitch: number, _from: "map" | "app"}): unknown
 } & WithTranslation;
 
 type MapMaplibreGlState = {
@@ -174,7 +174,7 @@ class MapMaplibreGlInternal extends React.Component<MapMaplibreGlInternalProps, 
     const mapViewChange = () => {
       const center = map.getCenter();
       const zoom = map.getZoom();
-      this.props.onChange({center, zoom, _from: "map"});
+      this.props.onChange({center, zoom, bearing: map.getBearing(), pitch: map.getPitch(), _from: "map"});
     };
     mapViewChange();
 
@@ -257,6 +257,8 @@ class MapMaplibreGlInternal extends React.Component<MapMaplibreGlInternalProps, 
 
     map.on("dragend", mapViewChange);
     map.on("zoomend", mapViewChange);
+    map.on("rotateend", mapViewChange);
+    map.on("pitchend", mapViewChange);
   }
 
   onLayerSelectById = (id: string) => {

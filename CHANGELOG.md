@@ -15,6 +15,7 @@
 - Set the min and max zoom of a PMTiles source, for example to overzoom past the last zoom level in the file
 - Change a layer's type from the layer editor; properties the new type doesn't support are removed
 - Add a "Line metrics" checkbox to GeoJSON sources, which `line-gradient` needs to render
+- Add a "Use current map view" button to the style settings modal that fills center, zoom, bearing and pitch from the map
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes

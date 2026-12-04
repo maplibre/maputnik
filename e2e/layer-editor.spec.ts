@@ -366,7 +366,7 @@ describe("layer editor", () => {
 
       test("should convert to an expression without crashing", async () => {
         await when.makeExpression("circle-radius");
-        await then(get.element("[data-wd-key='spec-field-container:circle-radius'] .maputnik-expression-editor")).shouldBeVisible();
+        await then(get.expressionEditor("circle-radius")).shouldBeVisible();
         await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
           layers: [{ id, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, 5, 10, 5] } }],
         });
