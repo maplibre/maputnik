@@ -109,6 +109,7 @@
   "Light color": "Kolor światła",
   "Light intensity": "Natężenie światła",
   "Light position": "Położenie źródła światła",
+  "Line metrics": "Metryki linii",
   "Links": "Odnośniki",
   "Load from a URL. Note that the URL must have <1>CORS enabled</1>.": "Wczytaj styl z adresu URL. Serwer musi <1>zezwalać na dostęp przez CORS</1>.",
   "Load from URL": "Wczytaj z adresu URL",

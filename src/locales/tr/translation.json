@@ -109,6 +109,7 @@
   "Light color": "Işık rengi",
   "Light intensity": "Işık yoğunluğu",
   "Light position": "Işık konumu",
+  "Line metrics": "Çizgi metrikleri",
   "Links": "Bağlantılar",
   "Load from a URL. Note that the URL must have <1>CORS enabled</1>.": "Bir URL'den yükleyin. URL'de <1>CORS etkin</1> olmalıdır.",
   "Load from URL": "URL'den yükle",

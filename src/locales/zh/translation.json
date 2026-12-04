@@ -109,6 +109,7 @@
   "Light color": "光源颜色",
   "Light intensity": "光源强度",
   "Light position": "光源位置",
+  "Line metrics": "线条度量",
   "Links": "链接",
   "Load from a URL. Note that the URL must have <1>CORS enabled</1>.": "从URL加载。注意：URL必须启用 <1>CORS</1>。",
   "Load from URL": "从URL加载",
