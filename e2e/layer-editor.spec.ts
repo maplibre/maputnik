@@ -178,7 +178,7 @@ describe("layer editor", () => {
     });
   });
 
-  test("opens the color picker when the color swatch is clicked", async () => {
+  test("opens the color picker when the color swatch is clicked, same as the text input", async () => {
     const bgId = await createBackground();
     await when.click("layer-list-item:background:" + bgId);
     await when.clickColorSwatch("background-color");
