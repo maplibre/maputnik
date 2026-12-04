@@ -57,6 +57,16 @@ describe("layer editor", () => {
     });
   });
 
+  describe("type", () => {
+    test("should change the layer type", async () => {
+      const id = await when.modal.fillLayers({ type: "circle", layer: "example" });
+      await when.select("layer-editor.layer-type.select", "line");
+      await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+        layers: [{ id, type: "line", source: "example" }],
+      });
+    });
+  });
+
   describe("source", () => {
     test("should show error when the source is invalid", async () => {
       await when.modal.fillLayers({
