@@ -479,6 +479,30 @@ describe("modals", () => {
       });
     });
 
+    describe("when the map is at zoom 5", () => {
+      beforeEach(async () => {
+        await when.setStyle("geojson", 5);
+        await when.click("nav:settings");
+        await when.setValue("modal:settings.bearing", "12");
+        await when.setValue("modal:settings.pitch", "30");
+      });
+
+      test("use current map view copies the map's view into the style", async () => {
+        await when.click("modal:settings.view-from-map");
+        await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+          center: [2.1635, 41.3805],
+          zoom: 5,
+          bearing: 0,
+          pitch: 0,
+        });
+      });
+
+      test("use current map view shows the map's center in the form", async () => {
+        await when.click("modal:settings.view-from-map");
+        await then(get.element("[data-wd-key='modal:settings'] input[aria-label='Center']").first()).shouldHaveValue("2.1635");
+      });
+    });
+
     test("sky and fog blends", async () => {
       await when.setValue("modal:settings.sky-horizon-blend", "0.3");
       await when.setValue("modal:settings.fog-ground-blend", "0.2");

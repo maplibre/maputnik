@@ -13,18 +13,32 @@ import { FieldColor } from "../FieldColor";
 import { Modal } from "./Modal";
 import { FieldJson } from "../FieldJson";
 import { Block } from "../Block";
+import { InputButton } from "../InputButton";
 import { spec as fieldSpecAdditional } from "../../libs/field-spec-additional";
 import type {OnStyleChangedCallback, StyleSpecificationWithId} from "../../libs/definitions";
 
 type ModalSettingsInternalProps = {
   mapStyle: StyleSpecificationWithId
+  mapView: {
+    zoom: number
+    center: {
+      lng: number
+      lat: number
+    }
+    bearing?: number
+    pitch?: number
+  }
   onStyleChanged: OnStyleChangedCallback
   onChangeMetadataProperty(...args: unknown[]): unknown
   isOpen: boolean
   onOpenToggle(): void
 } & WithTranslation;
 
-class ModalSettingsInternal extends React.Component<ModalSettingsInternalProps> {
+class ModalSettingsInternal extends React.Component<ModalSettingsInternalProps, {viewFromMapCount: number}> {
+  state = {
+    viewFromMapCount: 0,
+  };
+
   changeTransitionProperty(property: keyof TransitionSpecification, value: number | undefined) {
     const transition = {
       ...this.props.mapStyle.transition,
@@ -133,6 +147,21 @@ class ModalSettingsInternal extends React.Component<ModalSettingsInternalProps> 
     this.props.onStyleChanged(changedStyle);
   }
 
+  setViewFromMap = () => {
+    const {zoom, center, bearing, pitch} = this.props.mapView;
+    // Rounded so the style doesn't get values like 2.1635000000000204
+    const round = (value: number, digits: number) => +value.toFixed(digits);
+    const changedStyle: StyleSpecificationWithId = {
+      ...this.props.mapStyle,
+      center: [round(center.lng, 5), round(center.lat, 5)],
+      zoom: round(zoom, 2),
+    };
+    if (bearing !== undefined) changedStyle.bearing = round(bearing, 1);
+    if (pitch !== undefined) changedStyle.pitch = round(pitch, 1);
+    this.props.onStyleChanged(changedStyle);
+    this.setState(({viewFromMapCount}) => ({viewFromMapCount: viewFromMapCount + 1}));
+  };
+
   render() {
     const metadata = this.props.mapStyle.metadata || {} as any;
     const {t, onChangeMetadataProperty, mapStyle} = this.props;
@@ -223,7 +252,16 @@ class ModalSettingsInternal extends React.Component<ModalSettingsInternalProps> 
           onChange={(value) => onChangeMetadataProperty("maputnik:locationiq_access_token", value)}
         />
 
+        <InputButton
+          data-wd-key="modal:settings.view-from-map"
+          onClick={this.setViewFromMap}
+        >
+          {t("Use current map view")}
+        </InputButton>
+
+        {/* InputArray only reads its value on mount, so remount it to show a center set by the button */}
         <FieldArray
+          key={this.state.viewFromMapCount}
           label={t("Center")}
           fieldSpec={latest.$root.center}
           length={2}
