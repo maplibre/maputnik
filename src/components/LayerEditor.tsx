@@ -218,6 +218,7 @@ class LayerEditorInternal extends React.Component<LayerEditorInternalProps, Laye
           value={this.props.layer.id}
           wdKey="layer-editor.layer-id"
           error={errorData.id}
+          commitOnBlur
           onChange={newId => this.props.onLayerIdChange(this.props.layerIndex, this.props.layer.id, newId)}
         />
         <FieldType

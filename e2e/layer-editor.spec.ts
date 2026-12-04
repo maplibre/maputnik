@@ -45,6 +45,11 @@ describe("layer editor", () => {
 
     const id = uuid();
     await when.setValue("layer-editor.layer-id.input", "foobar:" + id);
+
+    await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+      layers: [{ id: "background:" + bgId, type: "background" }],
+    });
+
     await when.click("min-zoom");
 
     await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
