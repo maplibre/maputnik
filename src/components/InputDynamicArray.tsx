@@ -150,7 +150,7 @@ type DeleteValueInputButtonProps = {
   onClick?(...args: unknown[]): unknown
 } & WithTranslation;
 
-class DeleteValueInputButton extends React.Component<DeleteValueInputButtonProps> {
+export class DeleteValueInputButton extends React.Component<DeleteValueInputButtonProps> {
   render() {
     const t = this.props.t;
     return <InputButton

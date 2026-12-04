@@ -95,6 +95,21 @@
     display: inline-block;
     float: right;
   }
+
+  // an anchor dropdown followed by its x and y offsets
+  .maputnik-variable-anchor-offset {
+    display: flex;
+    gap: vars.$margin-2;
+
+    > * {
+      flex: 1;
+      min-width: 0;
+    }
+
+    > :first-child {
+      flex: 2;
+    }
+  }
 }
 
 // SELECT
