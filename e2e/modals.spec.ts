@@ -178,6 +178,17 @@ describe("modals", () => {
       });
     });
 
+    test("add new pmtiles source with a max zoom", async () => {
+      await when.setValue("modal:sources.add.source_id", "pmtileszoom");
+      await when.select("modal:sources.add.source_type", "pmtiles_vector");
+      await when.setValue("modal:sources.add.maxzoom", "15");
+      await when.click("modal:sources.add.add_source");
+      await when.wait(200);
+      await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+        sources: { pmtileszoom: { type: "vector", maxzoom: 15 } },
+      });
+    });
+
     test("add new raster source", async () => {
       const sourceId = "rastertest";
       await when.setValue("modal:sources.add.source_id", sourceId);
