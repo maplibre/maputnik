@@ -11,6 +11,7 @@ import { FieldDynamicArray } from "../FieldDynamicArray";
 import { FieldArray } from "../FieldArray";
 import { FieldJson } from "../FieldJson";
 import { FieldCheckbox } from "../FieldCheckbox";
+import { SourceFeatureIdFields } from "./SourceFeatureIdFields";
 
 
 export type EditorMode = "video" | "image" | "tilejson_vector" | "tile_raster" | "tilejson_raster" | "tilexyz_raster-dem" | "tilejson_raster-dem" | "pmtiles_vector" | "tile_vector" | "geojson_url" | "geojson_json" | null;
@@ -317,7 +318,7 @@ type ModalSourcesTypeEditorInternalProps = {
 } & WithTranslation;
 
 class ModalSourcesTypeEditorInternal extends React.Component<ModalSourcesTypeEditorInternalProps> {
-  render() {
+  renderEditor() {
     const t = this.props.t;
     const commonProps = {
       source: this.props.source,
@@ -372,6 +373,15 @@ class ModalSourcesTypeEditorInternal extends React.Component<ModalSourcesTypeEdi
       case "video": return <VideoSourceEditor {...commonProps} />;
       default: return null;
     }
+  }
+
+  render() {
+    const { source, onChange } = this.props;
+    return <>
+      {this.renderEditor()}
+      {(source.type === "geojson" || source.type === "vector") &&
+        <SourceFeatureIdFields source={source} onChange={onChange} />}
+    </>;
   }
 }
 

@@ -209,6 +209,40 @@ describe("modals", () => {
       });
     });
 
+    test("generate feature IDs for a GeoJSON source", async () => {
+      const sourceId = "generated-feature-ids";
+      await when.setValue("modal:sources.add.source_id", sourceId);
+      await when.select("modal:sources.add.source_type", "geojson_url");
+      await when.modal.enableGeneratedFeatureIds();
+      await when.click("modal:sources.add.add_source");
+
+      await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+        sources: { [sourceId]: { type: "geojson", generateId: true } },
+      });
+    });
+
+    test("promote a vector source feature property to its ID", async () => {
+      const sourceId = "promoted-feature-ids";
+      await when.modal.addSource(sourceId, "tilejson_vector");
+      await when.modal.setFeatureIdProperty(sourceId, "feature_id");
+
+      await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+        sources: { [sourceId]: { type: "vector", promoteId: "feature_id" } },
+      });
+    });
+
+    test("promote different ID properties for different vector source layers", async () => {
+      const sourceId = "layer-feature-ids";
+      await when.setValue("modal:sources.add.source_id", sourceId);
+      await when.select("modal:sources.add.source_type", "tilejson_vector");
+      await when.modal.setNewSourceFeatureIdMapping({ roads: "road_id", places: "place_id" });
+      await when.click("modal:sources.add.add_source");
+
+      await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+        sources: { [sourceId]: { type: "vector", promoteId: { roads: "road_id", places: "place_id" } } },
+      });
+    });
+
     test("add new tilejson vector source", async () => {
       await when.modal.addSource("tilejsonvector", "tilejson_vector");
       await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({

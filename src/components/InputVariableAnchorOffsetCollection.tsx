@@ -58,6 +58,7 @@ class InputVariableAnchorOffsetCollectionInternal extends React.Component<InputV
     for (let i = 0; i < this.values.length / 2; i++) {
       const anchor = this.values[i * 2] as string;
       const [x, y] = this.values[i * 2 + 1] as [number, number];
+      const row = i + 1;
       rows.push(<div key={i} className="maputnik-array-block">
         <div className="maputnik-array-block-action">
           <DeleteValueInputButton onClick={() => this.deleteValue(i)} {...i18nProps} />
@@ -68,17 +69,17 @@ class InputVariableAnchorOffsetCollectionInternal extends React.Component<InputV
               options={anchorOptions}
               value={anchor}
               onChange={(v) => this.changeAnchor(i, v as string)}
-              aria-label={label}
+              aria-label={t("{{label}} row {{row}} anchor", { label, row })}
             />
             <InputNumber
               value={x}
               onChange={(v) => this.changeOffset(i, 0, v)}
-              aria-label={label}
+              aria-label={t("{{label}} row {{row}} X offset", { label, row })}
             />
             <InputNumber
               value={y}
               onChange={(v) => this.changeOffset(i, 1, v)}
-              aria-label={label}
+              aria-label={t("{{label}} row {{row}} Y offset", { label, row })}
             />
           </div>
         </div>
