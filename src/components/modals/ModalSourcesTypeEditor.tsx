@@ -287,6 +287,8 @@ class GeoJSONSourceFieldJsonEditor extends React.Component<GeoJSONSourceFieldJso
 type PMTilesSourceEditorProps = {
   source: {
     url: string
+    minzoom?: number
+    maxzoom?: number
   }
   onChange(...args: unknown[]): unknown
   children?: React.ReactNode
@@ -304,6 +306,27 @@ class PMTilesSourceEditor extends React.Component<PMTilesSourceEditorProps> {
         onChange={(url: string) => this.props.onChange({
           ...this.props.source,
           url: url.startsWith("pmtiles://") ? url : `pmtiles://${url}`
+        })}
+      />
+      {/* Left empty when unset, so the zoom range from the PMTiles header applies */}
+      <FieldNumber
+        label={t("Min Zoom")}
+        fieldSpec={latest.source_vector.minzoom}
+        value={this.props.source.minzoom}
+        data-wd-key="modal:sources.add.minzoom"
+        onChange={minzoom => this.props.onChange({
+          ...this.props.source,
+          minzoom
+        })}
+      />
+      <FieldNumber
+        label={t("Max Zoom")}
+        fieldSpec={latest.source_vector.maxzoom}
+        value={this.props.source.maxzoom}
+        data-wd-key="modal:sources.add.maxzoom"
+        onChange={maxzoom => this.props.onChange({
+          ...this.props.source,
+          maxzoom
         })}
       />
       {this.props.children}
