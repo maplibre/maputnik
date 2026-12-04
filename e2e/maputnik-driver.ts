@@ -373,6 +373,16 @@ export class MaputnikDriver {
       await input.fill(value);
     },
 
+    openColorPicker: async (fieldName: string) => {
+      await this.helper.get.elementByTestId("spec-field:" + fieldName).locator(".maputnik-color").click();
+    },
+
+    openColorPickerAtBottom: async (fieldName: string) => {
+      const input = this.helper.get.elementByTestId("spec-field:" + fieldName).locator(".maputnik-color");
+      await input.evaluate(element => element.scrollIntoView({ block: "end" }));
+      await input.click();
+    },
+
     /** Sets a plain string spec field (e.g. a pattern), which has no dedicated input test id. */
     setStringValue: async (fieldName: string, value: string) => {
       const input = this.helper.get.elementByTestId("spec-field:" + fieldName).locator("input.maputnik-string");
@@ -403,6 +413,21 @@ export class MaputnikDriver {
     isMac: () => isMac,
 
     spriteOptions: () => this.helper.get.element(".maputnik-sprite-option"),
+
+    colorPicker: () => this.helper.get.element(".chrome-picker"),
+
+    /** Which side of its input the open color picker sits next to: "left", "right", or "neither" when it isn't beside it. */
+    colorPickerSide: (fieldName: string) => this.helper.query(async () => {
+      const input = await this.helper.get.elementByTestId("spec-field:" + fieldName).locator(".maputnik-color").boundingBox();
+      const picker = await this.helper.get.element(".chrome-picker").boundingBox();
+      if (!input || !picker) throw new Error("The color picker is not open");
+      const maxGap = 16;
+      const gapOnLeft = input.x - (picker.x + picker.width);
+      const gapOnRight = picker.x - (input.x + input.width);
+      if (gapOnLeft >= 0 && gapOnLeft <= maxGap) return "left";
+      if (gapOnRight >= 0 && gapOnRight <= maxGap) return "right";
+      return "neither";
+    }),
 
     spritePixel: (id: string, x: number, y: number) => this.helper.get.canvasPixel(`sprite-preview:${id}`, x, y),
 

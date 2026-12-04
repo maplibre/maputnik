@@ -178,6 +178,23 @@ describe("layer editor", () => {
     });
   });
 
+  test("keeps the whole color picker visible when opened near the bottom", async () => {
+    const bgId = await createBackground();
+    await when.click("layer-list-item:background:" + bgId);
+    await when.openColorPickerAtBottom("background-color");
+
+    await then(get.colorPicker()).shouldBeInViewport(1);
+  });
+
+  test("opens the color picker to the left of its field in a right-to-left language", async () => {
+    const bgId = await createBackground();
+    await when.select("maputnik-lang-select", "he");
+    await when.click("layer-list-item:background:" + bgId);
+    await when.openColorPicker("background-color");
+
+    await then(get.colorPickerSide("background-color")).shouldEqual("left");
+  });
+
   describe("opacity", () => {
     let bgId: string;
     beforeEach(async () => {
