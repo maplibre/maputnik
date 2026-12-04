@@ -373,6 +373,12 @@ export class MaputnikDriver {
       await input.fill(value);
     },
 
+    openColorPickerAtBottom: async (fieldName: string) => {
+      const input = this.helper.get.elementByTestId("spec-field:" + fieldName).locator(".maputnik-color");
+      await input.evaluate(element => element.scrollIntoView({ block: "end" }));
+      await input.click();
+    },
+
     /** Sets a plain string spec field (e.g. a pattern), which has no dedicated input test id. */
     setStringValue: async (fieldName: string, value: string) => {
       const input = this.helper.get.elementByTestId("spec-field:" + fieldName).locator("input.maputnik-string");
@@ -403,6 +409,8 @@ export class MaputnikDriver {
     isMac: () => isMac,
 
     spriteOptions: () => this.helper.get.element(".maputnik-sprite-option"),
+
+    colorPicker: () => this.helper.get.element(".chrome-picker"),
 
     spritePixel: (id: string, x: number, y: number) => this.helper.get.canvasPixel(`sprite-preview:${id}`, x, y),
 

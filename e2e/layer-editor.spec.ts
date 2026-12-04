@@ -1,5 +1,5 @@
 import { v1 as uuid } from "uuid";
-import { beforeEach, describe, test } from "./utils/fixtures";
+import { beforeEach, describe, expect, test } from "./utils/fixtures";
 import { MaputnikDriver } from "./maputnik-driver";
 
 describe("layer editor", () => {
@@ -171,6 +171,15 @@ describe("layer editor", () => {
         layers: [{ id: "background:" + bgId, type: "background", paint: { "background-color": "#ff0000" } }],
       });
     });
+
+  });
+
+  test("keeps the whole color picker visible when opened near the bottom", async () => {
+    const bgId = await createBackground();
+    await when.click("layer-list-item:background:" + bgId);
+    await when.openColorPickerAtBottom("background-color");
+
+    await expect(get.colorPicker()).toBeInViewport({ ratio: 1 });
   });
 
   describe("opacity", () => {
