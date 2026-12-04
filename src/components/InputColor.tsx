@@ -163,7 +163,7 @@ export class InputColor extends React.Component<InputColorProps, InputColorState
 
     return <div className="maputnik-color-wrapper">
       {this.state.pickerOpened && picker}
-      <div className="maputnik-color-swatch" style={swatchStyle}></div>
+      <div className="maputnik-color-swatch" style={swatchStyle} onClick={this.togglePicker} aria-hidden="true"></div>
       <input
         aria-label={this.props["aria-label"]}
         spellCheck="false"
