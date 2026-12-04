@@ -234,7 +234,7 @@ describe("layers list", () => {
       await when.setValueToPropertyArray("spec-field:icon-padding", "5");
       await when.makeExpression("icon-padding");
 
-      await then(get.element("[data-wd-key='spec-field-container:icon-padding'] .cm-content")).shouldContainText('"literal"');
+      await then(get.expressionEditor("icon-padding")).shouldContainText('"literal"');
     });
 
     describe("text-variable-anchor-offset", () => {
@@ -263,16 +263,16 @@ describe("layers list", () => {
       test("should identify each anchor and offset by row and axis", async () => {
         await when.addValueToPropertyArray("spec-field:text-variable-anchor-offset", "8");
 
-        await then(get.element("[data-wd-key='spec-field:text-variable-anchor-offset'] select[aria-label$='row 1 anchor']")).shouldBeVisible();
-        await then(get.element("[data-wd-key='spec-field:text-variable-anchor-offset'] input[aria-label$='row 2 X offset']")).shouldHaveValue("0");
-        await then(get.element("[data-wd-key='spec-field:text-variable-anchor-offset'] input[aria-label$='row 2 Y offset']")).shouldHaveValue("8");
+        await then(get.variableAnchorOffsetControl(1, "anchor")).shouldBeVisible();
+        await then(get.variableAnchorOffsetControl(2, "X offset")).shouldHaveValue("0");
+        await then(get.variableAnchorOffsetControl(2, "Y offset")).shouldHaveValue("8");
       });
 
       test("should remove an anchor row", async () => {
         // the row's delete button shares the function stop's class
         await when.deleteFunctionStop("text-variable-anchor-offset");
 
-        await then(get.element("[data-wd-key='spec-field:text-variable-anchor-offset'] select")).shouldNotExist();
+        await then(get.variableAnchorOffsetControl(1, "anchor")).shouldNotExist();
       });
     });
   });

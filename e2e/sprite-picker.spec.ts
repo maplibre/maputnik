@@ -80,7 +80,7 @@ describe("sprite picker", () => {
   test("keeps expressions in the existing expression editor", async () => {
     await when.chooseSprite("green");
     await when.makeExpression("icon-image");
-    await then(get.element("[data-wd-key='spec-field-container:icon-image'] .maputnik-expression-editor")).shouldBeVisible();
+    await then(get.expressionEditor("icon-image")).shouldBeVisible();
     await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({ layers: [{ id: "symbols", layout: { "icon-image": ["literal", "green"] } }] });
     await then(get.elementByTestId("spec-field-input:icon-image")).shouldNotExist();
   });

@@ -429,6 +429,18 @@ export class MaputnikDriver {
       return "neither";
     }),
 
+    /** The expression editor a spec field shows once its value is an expression. */
+    expressionEditor: (fieldName: string) =>
+      this.helper.get.elementByTestId("spec-field-container:" + fieldName).locator(".maputnik-expression-editor"),
+
+    /** One control of a text-variable-anchor-offset row, e.g. `(2, "X offset")`. Rows count from 1. */
+    variableAnchorOffsetControl: (row: number, control: "anchor" | "X offset" | "Y offset") =>
+      this.helper.get.elementByTestId("spec-field:text-variable-anchor-offset").getByLabel(`row ${row} ${control}`),
+
+    /** The longitude or latitude input of the Center field in the style settings modal. */
+    styleCenterInput: (axis: "longitude" | "latitude") =>
+      this.helper.get.elementByTestId("modal:settings").getByLabel("Center", { exact: true }).nth(axis === "longitude" ? 0 : 1),
+
     spritePixel: (id: string, x: number, y: number) => this.helper.get.canvasPixel(`sprite-preview:${id}`, x, y),
 
     canvas: () => this.helper.get.element("canvas"),

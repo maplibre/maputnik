@@ -510,7 +510,8 @@ describe("modals", () => {
 
       test("use current map view shows the map's center in the form", async () => {
         await when.click("modal:settings.view-from-map");
-        await then(get.element("[data-wd-key='modal:settings'] input[aria-label='Center']").first()).shouldHaveValue("2.1635");
+        await then(get.styleCenterInput("longitude")).shouldHaveValue("2.1635");
+        await then(get.styleCenterInput("latitude")).shouldHaveValue("41.3805");
       });
     });
 
