@@ -229,6 +229,14 @@ describe("layers list", () => {
       await then(get.propertyArrayAddButton("spec-field:icon-padding")).shouldNotExist();
     });
 
+    test("should open icon-padding expressions in the expression editor", async () => {
+      await when.modal.fillLayers({ type: "symbol", layer: "example" });
+      await when.setValueToPropertyArray("spec-field:icon-padding", "5");
+      await when.makeExpression("icon-padding");
+
+      await then(get.element("[data-wd-key='spec-field-container:icon-padding'] .cm-content")).shouldContainText('"literal"');
+    });
+
     describe("text-variable-anchor-offset", () => {
       let id: string;
 
