@@ -222,7 +222,7 @@ class LayerEditorInternal extends React.Component<LayerEditorInternalProps, Laye
           onChange={newId => this.props.onLayerIdChange(this.props.layerIndex, this.props.layer.id, newId)}
         />
         <FieldType
-          disabled={true}
+          wdKey="layer-editor.layer-type"
           error={errorData.type}
           value={this.props.layer.type}
           onChange={newType => this.props.onLayerChanged(

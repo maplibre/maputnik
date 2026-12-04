@@ -13,6 +13,7 @@
 - Allow viewing and changing the map's max zoom in the debug modal
 - Edit `text-variable-anchor-offset` as a list of anchors, each with an x and y offset; it previously showed no input
 - Set the min and max zoom of a PMTiles source, for example to overzoom past the last zoom level in the file
+- Change a layer's type from the layer editor; properties the new type doesn't support are removed
 - Add a "Line metrics" checkbox to GeoJSON sources, which `line-gradient` needs to render
 - _...Add new stuff here..._
 
