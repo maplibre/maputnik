@@ -14,6 +14,7 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
+- Add distinct screen reader labels for the anchor, X offset, and Y offset in each variable anchor offset row.
 - Fix `icon-padding` showing four inputs and only saving once all four were filled; it now uses the same add/remove list as other number arrays, up to four values
 - Make small sprites easier to recognize in the sprite picker with fixed-size previews and high-resolution sprite assets
 - Prevent a crash when converting a function to an expression
