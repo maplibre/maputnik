@@ -1,5 +1,18 @@
 import { describe, it, expect } from "vitest";
-import { findDefaultFromSpec } from "./spec-helper";
+import { findDefaultFromSpec, isVariableAnchorOffsetCollection } from "./spec-helper";
+
+describe("isVariableAnchorOffsetCollection", () => {
+  it("accepts anchors alternating with [x, y] offsets", () => {
+    expect(isVariableAnchorOffsetCollection(["top", [0, 4], "left", [3, 0]])).toBe(true);
+  });
+
+  it("rejects expressions and malformed lists", () => {
+    expect(isVariableAnchorOffsetCollection(["literal", ["top", [0, 4]]])).toBe(false);
+    expect(isVariableAnchorOffsetCollection(["case", ["has", "name"], ["literal", ["top", [0, 4]]], ["literal", ["left", [3, 0]]]])).toBe(false);
+    expect(isVariableAnchorOffsetCollection(["top", [0, 4], "left"])).toBe(false);
+    expect(isVariableAnchorOffsetCollection(["top", [0]])).toBe(false);
+  });
+});
 
 describe("findDefaultFromSpec", () => {
   it("returns the spec default when present (even if falsy)", () => {

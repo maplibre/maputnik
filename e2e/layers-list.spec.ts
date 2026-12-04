@@ -228,6 +228,37 @@ describe("layers list", () => {
 
       await then(get.propertyArrayAddButton("spec-field:icon-padding")).shouldNotExist();
     });
+
+    describe("text-variable-anchor-offset", () => {
+      let id: string;
+
+      beforeEach(async () => {
+        id = await when.modal.fillLayers({ type: "symbol", layer: "example" });
+        // the new pair's last input is its y offset
+        await when.addValueToPropertyArray("spec-field:text-variable-anchor-offset", "4");
+      });
+
+      test("should save an anchor with its offset", async () => {
+        await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+          layers: [{ id, layout: { "text-variable-anchor-offset": ["center", [0, 4]] } }],
+        });
+      });
+
+      test("should save a changed anchor", async () => {
+        await when.selectWithin("spec-field:text-variable-anchor-offset", "top");
+
+        await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+          layers: [{ id, layout: { "text-variable-anchor-offset": ["top", [0, 4]] } }],
+        });
+      });
+
+      test("should remove an anchor row", async () => {
+        // the row's delete button shares the function stop's class
+        await when.deleteFunctionStop("text-variable-anchor-offset");
+
+        await then(get.element("[data-wd-key='spec-field:text-variable-anchor-offset'] select")).shouldNotExist();
+      });
+    });
   });
 
   describe("raster", () => {

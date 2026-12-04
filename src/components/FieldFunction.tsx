@@ -5,7 +5,7 @@ import { DataProperty, type Stop } from "./DataProperty";
 import { ZoomProperty } from "./ZoomProperty";
 import { ExpressionProperty } from "./ExpressionProperty";
 import {function as styleFunction} from "@maplibre/maplibre-gl-style-spec";
-import {findDefaultFromSpec} from "../libs/spec-helper";
+import {findDefaultFromSpec, isVariableAnchorOffsetCollection} from "../libs/spec-helper";
 import { type MappedLayerErrors } from "../libs/definitions";
 
 
@@ -100,7 +100,7 @@ function getDataType(value: any, fieldSpec={} as any) {
   else if (fieldSpec.type === "padding") {
     return "value";
   }
-  else if (fieldSpec.type === "variableAnchorOffsetCollection") {
+  else if (fieldSpec.type === "variableAnchorOffsetCollection" && isVariableAnchorOffsetCollection(value)) {
     return "value";
   }
   else if (isZoomField(value)) {

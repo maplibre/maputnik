@@ -9,6 +9,7 @@ import { InputDynamicArray, type InputDynamicArrayProps } from "./InputDynamicAr
 import { InputFont, type InputFontProps } from "./InputFont";
 import { InputEnum, type InputEnumProps } from "./InputEnum";
 import { InputSprite } from "./InputSprite";
+import { InputVariableAnchorOffsetCollection, type InputVariableAnchorOffsetCollectionProps } from "./InputVariableAnchorOffsetCollection";
 import capitalize from "lodash.capitalize";
 
 const iconProperties = ["background-pattern", "fill-pattern", "line-pattern", "fill-extrusion-pattern", "icon-image"];
@@ -127,6 +128,11 @@ export class InputSpec extends React.Component<InputSpecProps> {
           fieldSpec={this.props.fieldSpec}
           type="color"
           value={(Array.isArray(this.props.value) ? this.props.value : [this.props.value]) as (string | number | undefined)[]}
+        />
+      );
+      case "variableAnchorOffsetCollection": return (
+        <InputVariableAnchorOffsetCollection
+          {...commonProps as InputVariableAnchorOffsetCollectionProps}
         />
       );
       default:
