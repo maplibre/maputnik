@@ -109,6 +109,7 @@
   "Light color": "ライトカラー",
   "Light intensity": "ライト強度",
   "Light position": "ライト位置",
+  "Line metrics": "ラインメトリクス",
   "Links": "リンク",
   "Load from a URL. Note that the URL must have <1>CORS enabled</1>.": "URLから読み込む。注意: URLは <1>CORSを有効にする</1> 必要があります。",
   "Load from URL": "URLから読み込む",
