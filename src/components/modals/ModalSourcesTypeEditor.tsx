@@ -402,6 +402,15 @@ class ModalSourcesTypeEditorInternal extends React.Component<ModalSourcesTypeEdi
     const { source, onChange } = this.props;
     return <>
       {this.renderEditor()}
+      {source.type === "geojson" &&
+        <FieldCheckbox
+          label={this.props.t("Line metrics")}
+          value={source.lineMetrics}
+          onChange={lineMetrics => onChange({
+            ...source,
+            lineMetrics,
+          })}
+        />}
       {(source.type === "geojson" || source.type === "vector") &&
         <SourceFeatureIdFields source={source} onChange={onChange} />}
     </>;

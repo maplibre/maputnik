@@ -61,6 +61,11 @@ export class ModalDriver {
         .getByRole("checkbox", { name: "Generate feature IDs" }).click();
     },
 
+    enableLineMetrics: async () => {
+      await this.helper.get.element(".maputnik-add-source")
+        .getByRole("checkbox", { name: "Line metrics" }).click();
+    },
+
     setFeatureIdProperty: async (sourceId: string, value: string) => {
       const source = this.helper.get.element(".maputnik-active-source-type-editor")
         .filter({ has: this.helper.get.element(".maputnik-active-source-type-editor-header").getByText("#" + sourceId, { exact: true }) });

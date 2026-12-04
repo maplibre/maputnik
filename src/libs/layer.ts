@@ -17,12 +17,21 @@ export function changeType(layer: LayerSpecification, newType: string): LayerSpe
     }
   });
 
-  return {
+  const changedLayer = {
     ...layer,
     paint: changedPaintProps,
     layout: changedLayoutProps,
     type: newType
-  } as LayerSpecification;
+  } as Record<string, unknown>;
+
+  // A background layer can't have a source, so drop the keys that depend on one
+  if (newType === "background") {
+    delete changedLayer.source;
+    delete changedLayer["source-layer"];
+    delete changedLayer.filter;
+  }
+
+  return changedLayer as unknown as LayerSpecification;
 }
 
 /** A {@property} in either the paint our layout {@group} has changed

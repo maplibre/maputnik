@@ -30,6 +30,34 @@ describe("changeType", () => {
     const changed = changeType(layer, "line") as any;
     expect(changed.paint["line-color"]).toBe("#000");
   });
+
+  it("drops source, source-layer and filter when changing to background", () => {
+    const layer = {
+      id: "l",
+      type: "fill",
+      source: "s",
+      "source-layer": "water",
+      filter: ["==", "class", "lake"],
+    } as unknown as LayerSpecification;
+    const changed = changeType(layer, "background") as any;
+    expect("source" in changed).toBe(false);
+    expect("source-layer" in changed).toBe(false);
+    expect("filter" in changed).toBe(false);
+  });
+
+  it("keeps source, source-layer and filter when changing between source layers", () => {
+    const layer = {
+      id: "l",
+      type: "fill",
+      source: "s",
+      "source-layer": "water",
+      filter: ["==", "class", "lake"],
+    } as unknown as LayerSpecification;
+    const changed = changeType(layer, "line") as any;
+    expect(changed.source).toBe("s");
+    expect(changed["source-layer"]).toBe("water");
+    expect(changed.filter).toEqual(["==", "class", "lake"]);
+  });
 });
 
 describe("changeProperty", () => {

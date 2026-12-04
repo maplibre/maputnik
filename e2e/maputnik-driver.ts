@@ -377,6 +377,10 @@ export class MaputnikDriver {
       await this.helper.get.elementByTestId("spec-field:" + fieldName).locator(".maputnik-color").click();
     },
 
+    clickColorSwatch: async (fieldName: string) => {
+      await this.helper.get.elementByTestId("spec-field:" + fieldName).locator(".maputnik-color-swatch").click();
+    },
+
     openColorPickerAtBottom: async (fieldName: string) => {
       const input = this.helper.get.elementByTestId("spec-field:" + fieldName).locator(".maputnik-color");
       await input.evaluate(element => element.scrollIntoView({ block: "end" }));

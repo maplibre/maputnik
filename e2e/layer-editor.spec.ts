@@ -57,6 +57,16 @@ describe("layer editor", () => {
     });
   });
 
+  describe("type", () => {
+    test("should change the layer type", async () => {
+      const id = await when.modal.fillLayers({ type: "circle", layer: "example" });
+      await when.select("layer-editor.layer-type.select", "line");
+      await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+        layers: [{ id, type: "line", source: "example" }],
+      });
+    });
+  });
+
   describe("source", () => {
     test("should show error when the source is invalid", async () => {
       await when.modal.fillLayers({
@@ -176,6 +186,14 @@ describe("layer editor", () => {
         layers: [{ id: "background:" + bgId, type: "background", paint: { "background-color": "#ff0000" } }],
       });
     });
+  });
+
+  test("opens the color picker when the color swatch is clicked, same as the text input", async () => {
+    const bgId = await createBackground();
+    await when.click("layer-list-item:background:" + bgId);
+    await when.clickColorSwatch("background-color");
+
+    await then(get.colorPicker()).shouldBeVisible();
   });
 
   test("keeps the whole color picker visible when opened near the bottom", async () => {

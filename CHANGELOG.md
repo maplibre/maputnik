@@ -13,11 +13,14 @@
 - Allow viewing and changing the map's max zoom in the debug modal
 - Edit `text-variable-anchor-offset` as a list of anchors, each with an x and y offset; it previously showed no input
 - Set the min and max zoom of a PMTiles source, for example to overzoom past the last zoom level in the file
+- Change a layer's type from the layer editor; properties the new type doesn't support are removed
+- Add a "Line metrics" checkbox to GeoJSON sources, which `line-gradient` needs to render
 - Add a "Use current map view" button to the style settings modal that fills center, zoom, bearing and pitch from the map
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
 - Keep the color picker within the viewport when opening it near an edge, scrolling, or resizing.
+- Open the color picker when clicking a color field's swatch, not only its text input.
 - Apply layer renames when pressing Enter or leaving the ID field to avoid validating and saving the style on every keystroke.
 - Add distinct screen reader labels for the anchor, X offset, and Y offset in each variable anchor offset row.
 - Open `icon-padding` expressions in the expression editor so they can be viewed and edited.
