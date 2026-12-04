@@ -1,6 +1,7 @@
 ## main
 
 ### ✨ Features and improvements
+- Edit generated or promoted feature IDs for GeoJSON sources and promoted feature IDs for vector sources.
 - Add Polish to the language selector
 - Preview sprites in all sprite-backed dropdowns, including icon-image and pattern properties, with searchable names and keyboard selection
 - Replace Cypress with Playwright for end-to-end tests and Vitest browser mode (Playwright provider) for component tests; drop the `@shellygo/cypress-test-utils` helper in favour of a `MaputnikDriver` page object
