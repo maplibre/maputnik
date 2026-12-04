@@ -73,10 +73,14 @@ export class InputColor extends React.Component<InputColorProps, InputColorState
     const viewport = document.documentElement;
     const maxLeft = viewport.clientWidth - width - viewportMargin;
     const maxTop = viewport.clientHeight - height - viewportMargin;
-    const preferredLeft = anchor.right + viewportMargin;
-    const alternativeLeft = anchor.left - width - viewportMargin;
-    const fitsBetterOnLeft = preferredLeft > maxLeft && alternativeLeft >= viewportMargin;
-    const left = Math.max(viewportMargin, Math.min(maxLeft, fitsBetterOnLeft ? alternativeLeft : preferredLeft));
+    // Prefer the inline-end side of the input: the right in LTR, the left in RTL.
+    const rightSide = anchor.right + viewportMargin;
+    const leftSide = anchor.left - width - viewportMargin;
+    const rightFits = rightSide <= maxLeft;
+    const leftFits = leftSide >= viewportMargin;
+    const isRtl = getComputedStyle(input).direction === "rtl";
+    const useLeftSide = isRtl ? leftFits || !rightFits : !rightFits && leftFits;
+    const left = Math.max(viewportMargin, Math.min(maxLeft, useLeftSide ? leftSide : rightSide));
     const top = Math.max(viewportMargin, Math.min(maxTop, anchor.top));
 
     if (this.state.pickerPosition?.left !== left || this.state.pickerPosition?.top !== top) {

@@ -373,6 +373,10 @@ export class MaputnikDriver {
       await input.fill(value);
     },
 
+    openColorPicker: async (fieldName: string) => {
+      await this.helper.get.elementByTestId("spec-field:" + fieldName).locator(".maputnik-color").click();
+    },
+
     openColorPickerAtBottom: async (fieldName: string) => {
       const input = this.helper.get.elementByTestId("spec-field:" + fieldName).locator(".maputnik-color");
       await input.evaluate(element => element.scrollIntoView({ block: "end" }));
@@ -411,6 +415,14 @@ export class MaputnikDriver {
     spriteOptions: () => this.helper.get.element(".maputnik-sprite-option"),
 
     colorPicker: () => this.helper.get.element(".chrome-picker"),
+
+    /** Which side of its input the open color picker is on: "left" or "right". */
+    colorPickerSide: (fieldName: string) => this.helper.query(async () => {
+      const input = await this.helper.get.elementByTestId("spec-field:" + fieldName).locator(".maputnik-color").boundingBox();
+      const picker = await this.helper.get.element(".chrome-picker").boundingBox();
+      if (!input || !picker) throw new Error("The color picker is not open");
+      return picker.x + picker.width <= input.x ? "left" : "right";
+    }),
 
     spritePixel: (id: string, x: number, y: number) => this.helper.get.canvasPixel(`sprite-preview:${id}`, x, y),
 

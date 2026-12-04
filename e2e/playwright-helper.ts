@@ -105,7 +105,8 @@ export class Assertable<T> {
     }
   };
   shouldNotExist = () => expect(this.locator()).toHaveCount(0);
-  shouldBeInViewport = () => expect(this.locator().first()).toBeInViewport();
+  /** `ratio` is the share of the element that must be visible; 1 means all of it. */
+  shouldBeInViewport = (ratio?: number) => expect(this.locator().first()).toBeInViewport({ ratio });
   shouldBeFocused = () => expect(this.locator().first()).toBeFocused();
   shouldNotBeFocused = () => expect(this.locator().first()).not.toBeFocused();
   shouldHaveValue = (value: string) => expect(this.locator().first()).toHaveValue(value);

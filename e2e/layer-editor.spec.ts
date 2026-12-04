@@ -1,5 +1,5 @@
 import { v1 as uuid } from "uuid";
-import { beforeEach, describe, expect, test } from "./utils/fixtures";
+import { beforeEach, describe, test } from "./utils/fixtures";
 import { MaputnikDriver } from "./maputnik-driver";
 
 describe("layer editor", () => {
@@ -171,7 +171,6 @@ describe("layer editor", () => {
         layers: [{ id: "background:" + bgId, type: "background", paint: { "background-color": "#ff0000" } }],
       });
     });
-
   });
 
   test("keeps the whole color picker visible when opened near the bottom", async () => {
@@ -179,7 +178,16 @@ describe("layer editor", () => {
     await when.click("layer-list-item:background:" + bgId);
     await when.openColorPickerAtBottom("background-color");
 
-    await expect(get.colorPicker()).toBeInViewport({ ratio: 1 });
+    await then(get.colorPicker()).shouldBeInViewport(1);
+  });
+
+  test("opens the color picker to the left of its field in a right-to-left language", async () => {
+    const bgId = await createBackground();
+    await when.select("maputnik-lang-select", "he");
+    await when.click("layer-list-item:background:" + bgId);
+    await when.openColorPicker("background-color");
+
+    await then(get.colorPickerSide("background-color")).shouldEqual("left");
   });
 
   describe("opacity", () => {
