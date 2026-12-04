@@ -97,7 +97,7 @@ function getDataType(value: any, fieldSpec={} as any) {
   else if (fieldSpec.type === "colorArray") {
     return "value";
   }
-  else if (fieldSpec.type === "padding") {
+  else if (fieldSpec.type === "padding" && (value === null || (Array.isArray(value) && typeof value[0] !== "string"))) {
     return "value";
   }
   else if (fieldSpec.type === "variableAnchorOffsetCollection" && isVariableAnchorOffsetCollection(value)) {
