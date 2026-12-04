@@ -221,6 +221,18 @@ describe("modals", () => {
       });
     });
 
+    test("enable line metrics for a GeoJSON source", async () => {
+      const sourceId = "line-metrics";
+      await when.setValue("modal:sources.add.source_id", sourceId);
+      await when.select("modal:sources.add.source_type", "geojson_url");
+      await when.modal.enableLineMetrics();
+      await when.click("modal:sources.add.add_source");
+
+      await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+        sources: { [sourceId]: { type: "geojson", lineMetrics: true } },
+      });
+    });
+
     test("promote a vector source feature property to its ID", async () => {
       const sourceId = "promoted-feature-ids";
       await when.modal.addSource(sourceId, "tilejson_vector");
