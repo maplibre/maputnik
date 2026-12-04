@@ -416,12 +416,17 @@ export class MaputnikDriver {
 
     colorPicker: () => this.helper.get.element(".chrome-picker"),
 
-    /** Which side of its input the open color picker is on: "left" or "right". */
+    /** Which side of its input the open color picker sits next to: "left", "right", or "neither" when it isn't beside it. */
     colorPickerSide: (fieldName: string) => this.helper.query(async () => {
       const input = await this.helper.get.elementByTestId("spec-field:" + fieldName).locator(".maputnik-color").boundingBox();
       const picker = await this.helper.get.element(".chrome-picker").boundingBox();
       if (!input || !picker) throw new Error("The color picker is not open");
-      return picker.x + picker.width <= input.x ? "left" : "right";
+      const maxGap = 16;
+      const gapOnLeft = input.x - (picker.x + picker.width);
+      const gapOnRight = picker.x - (input.x + input.width);
+      if (gapOnLeft >= 0 && gapOnLeft <= maxGap) return "left";
+      if (gapOnRight >= 0 && gapOnRight <= maxGap) return "right";
+      return "neither";
     }),
 
     spritePixel: (id: string, x: number, y: number) => this.helper.get.canvasPixel(`sprite-preview:${id}`, x, y),

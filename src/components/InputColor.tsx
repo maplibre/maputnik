@@ -23,7 +23,7 @@ export type InputColorProps = {
 /*** Number fields with support for min, max and units and documentation*/
 type InputColorState = {
   pickerOpened: boolean
-  pickerPosition?: { left: number, top: number }
+  pickerPosition?: { end: number, top: number }
 };
 
 export class InputColor extends React.Component<InputColorProps, InputColorState> {
@@ -71,20 +71,20 @@ export class InputColor extends React.Component<InputColorProps, InputColorState
     const anchor = input.getBoundingClientRect();
     const { width, height } = panel.getBoundingClientRect();
     const viewport = document.documentElement;
-    const maxLeft = viewport.clientWidth - width - viewportMargin;
+    const isRtl = getComputedStyle(panel).direction === "rtl";
+    // Inline offsets are measured from the viewport's inline-end edge (the right in LTR, the left in RTL),
+    // so the same placement works in both directions.
+    const anchorEnd = isRtl ? anchor.left : viewport.clientWidth - anchor.right;
+    const maxEnd = viewport.clientWidth - width - viewportMargin;
     const maxTop = viewport.clientHeight - height - viewportMargin;
-    // Prefer the inline-end side of the input: the right in LTR, the left in RTL.
-    const rightSide = anchor.right + viewportMargin;
-    const leftSide = anchor.left - width - viewportMargin;
-    const rightFits = rightSide <= maxLeft;
-    const leftFits = leftSide >= viewportMargin;
-    const isRtl = getComputedStyle(input).direction === "rtl";
-    const useLeftSide = isRtl ? leftFits || !rightFits : !rightFits && leftFits;
-    const left = Math.max(viewportMargin, Math.min(maxLeft, useLeftSide ? leftSide : rightSide));
+    const preferredEnd = anchorEnd - width - viewportMargin;
+    const alternativeEnd = anchorEnd + anchor.width + viewportMargin;
+    const fitsBetterAtStart = preferredEnd < viewportMargin && alternativeEnd <= maxEnd;
+    const end = Math.max(viewportMargin, Math.min(maxEnd, fitsBetterAtStart ? alternativeEnd : preferredEnd));
     const top = Math.max(viewportMargin, Math.min(maxTop, anchor.top));
 
-    if (this.state.pickerPosition?.left !== left || this.state.pickerPosition?.top !== top) {
-      this.setState({ pickerPosition: { left, top } });
+    if (this.state.pickerPosition?.end !== end || this.state.pickerPosition?.top !== top) {
+      this.setState({ pickerPosition: { end, top } });
     }
   };
 
@@ -123,7 +123,7 @@ export class InputColor extends React.Component<InputColorProps, InputColorState
       style={{
         position: "fixed",
         zIndex: 1,
-        left: position?.left,
+        insetInlineEnd: position?.end,
         top: position?.top,
         visibility: position ? "visible" : "hidden",
       }}>
