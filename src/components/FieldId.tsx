@@ -8,6 +8,7 @@ type FieldIdProps = {
   wdKey: string
   onChange(value: string | undefined): unknown
   error?: {message: string}
+  commitOnBlur?: boolean
 };
 
 export const FieldId: React.FC<FieldIdProps> = (props) => {
@@ -18,7 +19,8 @@ export const FieldId: React.FC<FieldIdProps> = (props) => {
     >
       <InputString
         value={props.value}
-        onInput={props.onChange}
+        onInput={props.commitOnBlur ? undefined : props.onChange}
+        onChange={props.commitOnBlur ? props.onChange : undefined}
         data-wd-key={props.wdKey + ".input"}
       />
     </Block>

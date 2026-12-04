@@ -14,6 +14,7 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
+- Apply layer renames when pressing Enter or leaving the ID field to avoid validating and saving the style on every keystroke.
 - Fix `icon-padding` showing four inputs and only saving once all four were filled; it now uses the same add/remove list as other number arrays, up to four values
 - Make small sprites easier to recognize in the sprite picker with fixed-size previews and high-resolution sprite assets
 - Prevent a crash when converting a function to an expression
