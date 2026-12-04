@@ -109,6 +109,7 @@
   "Light color": "צבע האור",
   "Light intensity": "חוזק האור",
   "Light position": "מיקום האור",
+  "Line metrics": "מדדי קו",
   "Links": "קישורים",
   "Load from a URL. Note that the URL must have <1>CORS enabled</1>.": "פתיחה מכתובת, שימו לב: הכתובת צריכה לתמוך ב- CORS",
   "Load from URL": "פתיחה מתוך כתובת",
