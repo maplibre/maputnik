@@ -1,6 +1,7 @@
 ## main
 
 ### ✨ Features and improvements
+- Edit generated or promoted feature IDs for GeoJSON sources and promoted feature IDs for vector sources.
 - Add Polish to the language selector
 - Preview sprites in all sprite-backed dropdowns, including icon-image and pattern properties, with searchable names and keyboard selection
 - Replace Cypress with Playwright for end-to-end tests and Vitest browser mode (Playwright provider) for component tests; drop the `@shellygo/cypress-test-utils` helper in favour of a `MaputnikDriver` page object
@@ -15,6 +16,7 @@
 
 ### 🐞 Bug fixes
 - Keep the color picker within the viewport when opening it near an edge, scrolling, or resizing.
+- Add distinct screen reader labels for the anchor, X offset, and Y offset in each variable anchor offset row.
 - Open `icon-padding` expressions in the expression editor so they can be viewed and edited.
 - Fix `icon-padding` showing four inputs and only saving once all four were filled; it now uses the same add/remove list as other number arrays, up to four values
 - Make small sprites easier to recognize in the sprite picker with fixed-size previews and high-resolution sprite assets

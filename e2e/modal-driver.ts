@@ -56,6 +56,25 @@ export class ModalDriver {
       await this.helper.get.element(".maputnik-active-source-type-editor-header-delete").first().click();
     },
 
+    enableGeneratedFeatureIds: async () => {
+      await this.helper.get.element(".maputnik-add-source")
+        .getByRole("checkbox", { name: "Generate feature IDs" }).click();
+    },
+
+    setFeatureIdProperty: async (sourceId: string, value: string) => {
+      const source = this.helper.get.element(".maputnik-active-source-type-editor")
+        .filter({ has: this.helper.get.element(".maputnik-active-source-type-editor-header").getByText("#" + sourceId, { exact: true }) });
+      const input = source.getByRole("textbox", { name: "Feature ID property" });
+      await input.fill(value);
+      await input.blur();
+    },
+
+    setNewSourceFeatureIdMapping: async (mapping: Record<string, string>) => {
+      await this.helper.get.element(".maputnik-add-source [data-wd-key='source-promote-id-mapping'] .cm-content").click();
+      await this.helper.when.typeKeys("{selectall}");
+      await this.helper.when.typeText(JSON.stringify(mapping));
+    },
+
     /** Fills one number box of a coordinate pair in the image/video source editor. */
     setCoordinateValue: async (index: number, value: string) => {
       const input = this.helper.get
