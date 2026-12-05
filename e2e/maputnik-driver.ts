@@ -109,6 +109,14 @@ export class MaputnikDriver {
       await input.press("Enter");
     },
 
+    /** Presses each key in turn on the layer options button, which holds focus while its menu is open. */
+    pressOnLayerOptions: async (...keys: string[]) => {
+      const button = this.helper.get.elementByTestId("skip-target-layer-editor");
+      for (const key of keys) {
+        await button.press(key);
+      }
+    },
+
     deleteLayer: async (id: string, control: "menu" | "trash" = "menu") => {
       if (control === "trash") {
         await this.helper.when.hover("layer-list-item:" + id);

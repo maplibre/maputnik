@@ -311,6 +311,16 @@
 
   &__menu__item {
     padding: 4px;
+    cursor: pointer;
+
+    &--highlighted {
+      background: vars.$color-midgray;
+    }
+
+    &[aria-disabled="true"] {
+      cursor: default;
+      opacity: 0.5;
+    }
   }
 }
 

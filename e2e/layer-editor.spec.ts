@@ -1,5 +1,5 @@
 import { v1 as uuid } from "uuid";
-import { beforeEach, describe, test } from "./utils/fixtures";
+import { beforeEach, describe, expect, test } from "./utils/fixtures";
 import { MaputnikDriver } from "./maputnik-driver";
 
 describe("layer editor", () => {
@@ -645,6 +645,41 @@ describe("layer editor", () => {
       // bare word reliably breaks the JSON) and expect a lint error.
       await when.appendTextInJsonEditor("zzz");
       await then(get.element(".cm-lint-marker-error")).shouldExist();
+    });
+  });
+
+  describe("layer options menu", () => {
+    let bgId: string;
+    beforeEach(async () => {
+      bgId = await createBackground();
+      await when.click("layer-list-item:background:" + bgId);
+    });
+
+    test("runs the item chosen with the arrow keys and Enter", async () => {
+      await when.pressOnLayerOptions("ArrowDown", "ArrowDown", "Enter");
+      await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+        layers: [
+          { id: "background:" + bgId + "-copy", type: "background" },
+          { id: "background:" + bgId, type: "background" },
+        ],
+      });
+    });
+
+    test("stays open after an item is clicked", async () => {
+      await when.click("skip-target-layer-editor");
+      await when.click("menu-hide-layer");
+      await then(get.elementByTestId("menu-hide-layer")).shouldHaveText("Show");
+    });
+
+    test("closes on Escape", async () => {
+      await when.click("skip-target-layer-editor");
+      await when.pressOnLayerOptions("Escape");
+      await then(get.elementByTestId("menu-delete-layer")).shouldNotExist();
+    });
+
+    test("disables Move layer up for the first layer", async () => {
+      await when.click("skip-target-layer-editor");
+      await expect(get.elementByTestId("menu-move-layer-up")).toHaveAttribute("aria-disabled", "true");
     });
   });
 
