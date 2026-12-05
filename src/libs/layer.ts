@@ -24,7 +24,6 @@ export function changeType(layer: LayerSpecification, newType: string): LayerSpe
     type: newType
   } as Record<string, unknown>;
 
-  // A background layer can't have a source, so drop the keys that depend on one
   if (newType === "background") {
     delete changedLayer.source;
     delete changedLayer["source-layer"];

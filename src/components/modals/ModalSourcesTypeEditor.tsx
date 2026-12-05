@@ -308,7 +308,6 @@ class PMTilesSourceEditor extends React.Component<PMTilesSourceEditorProps> {
           url: url.startsWith("pmtiles://") ? url : `pmtiles://${url}`
         })}
       />
-      {/* Left empty when unset, so the zoom range from the PMTiles header applies */}
       <FieldNumber
         label={t("Min Zoom")}
         fieldSpec={latest.source_vector.minzoom}

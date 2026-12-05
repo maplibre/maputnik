@@ -242,7 +242,6 @@ describe("layers list", () => {
 
       beforeEach(async () => {
         id = await when.modal.fillLayers({ type: "symbol", layer: "example" });
-        // the new pair's last input is its y offset
         await when.addValueToPropertyArray("spec-field:text-variable-anchor-offset", "4");
       });
 
@@ -269,7 +268,6 @@ describe("layers list", () => {
       });
 
       test("should remove an anchor row", async () => {
-        // the row's delete button shares the function stop's class
         await when.deleteFunctionStop("text-variable-anchor-offset");
 
         await then(get.variableAnchorOffsetControl(1, "anchor")).shouldNotExist();
