@@ -295,13 +295,8 @@
     z-index: 9999;
     background: vars.$color-black;
     border: solid 1px vars.$color-midgray;
-    right: 0;
+    inset-inline-end: 0;
     min-width: 120px;
-  }
-
-  [dir="rtl"] &__menu {
-    left: 0;
-    right: auto;
   }
 
   &__button__svg {

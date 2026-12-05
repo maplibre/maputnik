@@ -441,6 +441,14 @@ export class MaputnikDriver {
       return "neither";
     }),
 
+    /** Whether the open layer options menu lies fully within the layer editor's width. */
+    layerOptionsMenuIsInsideLayerEditor: () => this.helper.query(async () => {
+      const editor = await this.helper.get.element(".maputnik-layer-editor").boundingBox();
+      const menu = await this.helper.get.element(".more-menu__menu").boundingBox();
+      if (!editor || !menu) throw new Error("The layer options menu is not open");
+      return menu.x >= editor.x && menu.x + menu.width <= editor.x + editor.width;
+    }),
+
     /** The expression editor a spec field shows once its value is an expression. */
     expressionEditor: (fieldName: string) =>
       this.helper.get.elementByTestId("spec-field-container:" + fieldName).locator(".maputnik-expression-editor"),

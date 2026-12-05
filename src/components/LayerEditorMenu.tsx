@@ -22,13 +22,6 @@ export function LayerEditorMenu({ items }: LayerEditorMenuProps) {
     // Nothing stays selected, so picking the same action twice runs it twice.
     selectedItem: null,
     onSelectedItemChange: ({ selectedItem }) => selectedItem?.handler(),
-    // Keep the menu open after an action, so a layer can be moved several steps in a row.
-    stateReducer: (state, { type, changes }) => {
-      const { ItemClick, ToggleButtonKeyDownEnter, ToggleButtonKeyDownSpaceButton } = useSelect.stateChangeTypes;
-      const isSelection = type === ItemClick ||
-        (state.isOpen && (type === ToggleButtonKeyDownEnter || type === ToggleButtonKeyDownSpaceButton));
-      return isSelection ? { ...changes, isOpen: true, highlightedIndex: state.highlightedIndex } : changes;
-    },
   });
 
   return <div className="more-menu">

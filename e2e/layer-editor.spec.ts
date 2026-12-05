@@ -1,5 +1,5 @@
 import { v1 as uuid } from "uuid";
-import { beforeEach, describe, expect, test } from "./utils/fixtures";
+import { beforeEach, describe, test } from "./utils/fixtures";
 import { MaputnikDriver } from "./maputnik-driver";
 
 describe("layer editor", () => {
@@ -665,10 +665,13 @@ describe("layer editor", () => {
       });
     });
 
-    test("stays open after an item is clicked", async () => {
+    test("closes after an item is clicked", async () => {
       await when.click("skip-target-layer-editor");
       await when.click("menu-hide-layer");
-      await then(get.elementByTestId("menu-hide-layer")).shouldHaveText("Show");
+      await then(get.elementByTestId("menu-hide-layer")).shouldNotExist();
+      await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+        layers: [{ id: "background:" + bgId, layout: { visibility: "none" } }],
+      });
     });
 
     test("closes on Escape", async () => {
@@ -679,7 +682,13 @@ describe("layer editor", () => {
 
     test("disables Move layer up for the first layer", async () => {
       await when.click("skip-target-layer-editor");
-      await expect(get.elementByTestId("menu-move-layer-up")).toHaveAttribute("aria-disabled", "true");
+      await then(get.elementByTestId("menu-move-layer-up")).shouldBeDisabled();
+    });
+
+    test("opens inside the layer editor in a right-to-left language", async () => {
+      await when.select("maputnik-lang-select", "he");
+      await when.click("skip-target-layer-editor");
+      await then(get.layerOptionsMenuIsInsideLayerEditor()).shouldEqual(true);
     });
   });
 
