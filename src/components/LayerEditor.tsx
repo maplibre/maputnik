@@ -1,7 +1,5 @@
 import React, { type JSX } from "react";
-import { Wrapper, Button, Menu, MenuItem } from "react-aria-menubutton";
 import { Accordion } from "react-accessible-accordion";
-import { MdMoreVert } from "react-icons/md";
 import { IconContext } from "react-icons";
 import { type BackgroundLayerSpecification, type LayerSpecification, type SourceSpecification } from "maplibre-gl";
 import { v8 } from "@maplibre/maplibre-gl-style-spec";
@@ -10,6 +8,7 @@ import { FieldJson } from "./FieldJson";
 import { FilterEditor } from "./FilterEditor";
 import { PropertyGroup } from "./PropertyGroup";
 import { LayerEditorGroup } from "./LayerEditorGroup";
+import { LayerEditorMenu, type LayerEditorMenuItem } from "./LayerEditorMenu";
 import { FieldType } from "./FieldType";
 import { FieldId } from "./FieldId";
 import { FieldMinZoom } from "./FieldMinZoom";
@@ -327,12 +326,7 @@ class LayerEditorInternal extends React.Component<LayerEditorInternalProps, Laye
     const layout = this.props.layer.layout || {};
 
     const items: {
-      [key: string]: {
-        text: string,
-        handler: () => void,
-        disabled?: boolean,
-        wdKey?: string
-      }
+      [key: string]: LayerEditorMenuItem
     } = {
       delete: {
         text: t("Delete"),
@@ -363,11 +357,6 @@ class LayerEditorInternal extends React.Component<LayerEditorInternalProps, Laye
       }
     };
 
-    function handleSelection(id: string, event: React.SyntheticEvent) {
-      event.stopPropagation();
-      items[id].handler();
-    }
-
     return <IconContext.Provider value={{ size: "14px", color: "#8e8e8e" }}>
       <section className="maputnik-layer-editor"
         role="main"
@@ -380,31 +369,7 @@ class LayerEditorInternal extends React.Component<LayerEditorInternalProps, Laye
               {t("Layer")}: {formatLayerId(this.props.layer.id)}
             </h2>
             <div className="layer-header__info">
-              <Wrapper
-                className='more-menu'
-                onSelection={(id, event) => handleSelection(id as string, event)}
-                closeOnSelection={false}
-              >
-                <Button
-                  id="skip-target-layer-editor"
-                  data-wd-key="skip-target-layer-editor"
-                  className='more-menu__button'
-                  title={"Layer options"}>
-                  <MdMoreVert className="more-menu__button__svg" />
-                </Button>
-                <Menu>
-                  <ul className="more-menu__menu">
-                    {Object.keys(items).map((id) => {
-                      const item = items[id];
-                      return <li key={id}>
-                        <MenuItem value={id} className='more-menu__menu__item' data-wd-key={item.wdKey}>
-                          {item.text}
-                        </MenuItem>
-                      </li>;
-                    })}
-                  </ul>
-                </Menu>
-              </Wrapper>
+              <LayerEditorMenu items={Object.values(items)} />
             </div>
           </div>
 

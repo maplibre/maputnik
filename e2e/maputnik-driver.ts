@@ -109,6 +109,14 @@ export class MaputnikDriver {
       await input.press("Enter");
     },
 
+    /** Presses each key in turn on the layer options button, which holds focus while its menu is open. */
+    pressOnLayerOptions: async (...keys: string[]) => {
+      const button = this.helper.get.elementByTestId("skip-target-layer-editor");
+      for (const key of keys) {
+        await button.press(key);
+      }
+    },
+
     deleteLayer: async (id: string, control: "menu" | "trash" = "menu") => {
       if (control === "trash") {
         await this.helper.when.hover("layer-list-item:" + id);
@@ -431,6 +439,14 @@ export class MaputnikDriver {
       if (gapOnLeft >= 0 && gapOnLeft <= maxGap) return "left";
       if (gapOnRight >= 0 && gapOnRight <= maxGap) return "right";
       return "neither";
+    }),
+
+    /** Whether the open layer options menu lies fully within the layer editor's width. */
+    layerOptionsMenuIsInsideLayerEditor: () => this.helper.query(async () => {
+      const editor = await this.helper.get.element(".maputnik-layer-editor").boundingBox();
+      const menu = await this.helper.get.element(".more-menu__menu").boundingBox();
+      if (!editor || !menu) throw new Error("The layer options menu is not open");
+      return menu.x >= editor.x && menu.x + menu.width <= editor.x + editor.width;
     }),
 
     /** The expression editor a spec field shows once its value is an expression. */

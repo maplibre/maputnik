@@ -16,6 +16,7 @@
 - Change a layer's type from the layer editor; properties the new type doesn't support are removed
 - Add a "Line metrics" checkbox to GeoJSON sources, which `line-gradient` needs to render
 - Add a "Use current map view" button to the style settings modal that fills center, zoom, bearing and pitch from the map
+- Build the layer options menu with `downshift` instead of `react-aria-menubutton`; the menu now closes after an action, and "Move layer up" and "Move layer down" are now disabled for the first and last layer
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes

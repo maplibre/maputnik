@@ -648,6 +648,50 @@ describe("layer editor", () => {
     });
   });
 
+  describe("layer options menu", () => {
+    let bgId: string;
+    beforeEach(async () => {
+      bgId = await createBackground();
+      await when.click("layer-list-item:background:" + bgId);
+    });
+
+    test("runs the item chosen with the arrow keys and Enter", async () => {
+      await when.pressOnLayerOptions("ArrowDown", "ArrowDown", "Enter");
+      await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+        layers: [
+          { id: "background:" + bgId + "-copy", type: "background" },
+          { id: "background:" + bgId, type: "background" },
+        ],
+      });
+    });
+
+    test("closes after an item is clicked", async () => {
+      await when.click("skip-target-layer-editor");
+      await when.click("menu-hide-layer");
+      await then(get.elementByTestId("menu-hide-layer")).shouldNotExist();
+      await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+        layers: [{ id: "background:" + bgId, layout: { visibility: "none" } }],
+      });
+    });
+
+    test("closes on Escape", async () => {
+      await when.click("skip-target-layer-editor");
+      await when.pressOnLayerOptions("Escape");
+      await then(get.elementByTestId("menu-delete-layer")).shouldNotExist();
+    });
+
+    test("disables Move layer up for the first layer", async () => {
+      await when.click("skip-target-layer-editor");
+      await then(get.elementByTestId("menu-move-layer-up")).shouldBeDisabled();
+    });
+
+    test("opens inside the layer editor in a right-to-left language", async () => {
+      await when.select("maputnik-lang-select", "he");
+      await when.click("skip-target-layer-editor");
+      await then(get.layerOptionsMenuIsInsideLayerEditor()).shouldEqual(true);
+    });
+  });
+
   describe("sticky header", () => {
     test("should keep layer header visible when scrolling properties", async () => {
       // Setup: Create a layer with many properties (e.g. symbol layer)
