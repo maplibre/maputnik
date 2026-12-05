@@ -20,7 +20,6 @@ export type InputVariableAnchorOffsetCollectionProps = {
 
 type InputVariableAnchorOffsetCollectionInternalProps = InputVariableAnchorOffsetCollectionProps & WithTranslation;
 
-/** Edits the anchor and offset pairs of a `text-variable-anchor-offset` value, one row per anchor */
 class InputVariableAnchorOffsetCollectionInternal extends React.Component<InputVariableAnchorOffsetCollectionInternalProps> {
   get values(): VariableAnchorOffsetCollection {
     return this.props.value || [];

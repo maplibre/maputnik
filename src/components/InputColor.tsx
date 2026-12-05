@@ -72,8 +72,7 @@ export class InputColor extends React.Component<InputColorProps, InputColorState
     const { width, height } = panel.getBoundingClientRect();
     const viewport = document.documentElement;
     const isRtl = getComputedStyle(panel).direction === "rtl";
-    // Inline offsets are measured from the viewport's inline-end edge (the right in LTR, the left in RTL),
-    // so the same placement works in both directions.
+    // Measured from the inline-end edge, so the same placement works in LTR and RTL
     const anchorEnd = isRtl ? anchor.left : viewport.clientWidth - anchor.right;
     const maxEnd = viewport.clientWidth - width - viewportMargin;
     const maxTop = viewport.clientHeight - height - viewportMargin;

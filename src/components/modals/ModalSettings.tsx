@@ -149,7 +149,6 @@ class ModalSettingsInternal extends React.Component<ModalSettingsInternalProps, 
 
   setViewFromMap = () => {
     const {zoom, center, bearing, pitch} = this.props.mapView;
-    // Rounded so the style doesn't get values like 2.1635000000000204
     const round = (value: number, digits: number) => +value.toFixed(digits);
     const changedStyle: StyleSpecificationWithId = {
       ...this.props.mapStyle,

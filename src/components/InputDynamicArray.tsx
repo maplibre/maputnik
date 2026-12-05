@@ -16,7 +16,6 @@ export type InputDynamicArrayProps = {
   value?: (string | number | undefined)[]
   type?: "url" | "number" | "enum" | "string" | "color"
   default?: (string | number | undefined)[]
-  /** Hide the "Add value" button once the array has this many values */
   maxLength?: number
   onChange?(values: (string | number | undefined)[] | undefined): unknown
   style?: object
