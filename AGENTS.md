@@ -50,7 +50,7 @@ npm run test-unit
 ## Translations
 
 - Every new user-visible string goes through `t()` and needs a translation in each `src/locales/*/translation.json`, kept in alphabetical key order.
-- `npm run i18n:extract` adds missing keys with the value `__STRING_NOT_TRANSLATED__`; replace each one with a real translation. `npx i18next-cli status` lists keys that are still missing.
+- `npm run i18n:extract` adds missing keys with the value `__STRING_NOT_TRANSLATED__`; replace each one with a real translation. `npx i18next-cli status` lists keys that are still missing, and `src/locales/translations.test.ts` fails in `npm run test-unit` until every locale has them.
 
 ## Pull Requests
 

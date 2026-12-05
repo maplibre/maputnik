@@ -36,6 +36,7 @@
 - The debug modal now shows the MapLibre options for any renderer other than OpenLayers (e.g. `mbgljs`)
 - Checkboxes for properties that default to `true` (e.g. `fill-antialias`, `text-keep-upright`) are now shown checked when the property is unset
 - Global state values are now saved as JSON (numbers, booleans, arrays, objects) instead of always as strings
+- Translate the variable anchor offset row labels, the feature ID fields and the "Use current map view" button in every language, and add a unit test that fails when a translation is missing
 - _...Add new stuff here..._
 
 ## 3.1.0
