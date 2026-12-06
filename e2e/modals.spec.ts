@@ -109,18 +109,20 @@ describe("modals", () => {
       await then(get.element(".maputnik-modal-header-title")).shouldHaveText("Maplibre Settings");
     });
 
-    test("moves lower-priority buttons into the overflow menu on narrower screens", async () => {
-      await currentPage().setViewportSize({ width: 800, height: 720 });
-      await then(get.elementByTestId("nav:menu")).shouldBeVisible();
-      await then(get.elementByTestId("nav:open")).shouldBeVisible();
-      await then(get.elementByTestId("nav:maplibre-settings")).shouldNotExist();
+    for (const width of [800, 390]) {
+      test(`moves lower-priority buttons into the overflow menu at ${width}px`, async () => {
+        await currentPage().setViewportSize({ width, height: 720 });
+        await then(get.elementByTestId("nav:menu")).shouldBeVisible();
+        await then(get.elementByTestId("nav:open")).shouldBeVisible();
+        await then(get.elementByTestId("nav:maplibre-settings")).shouldNotExist();
 
-      await when.click("nav:menu");
-      await then(get.elementByTestId("nav:menu-dropdown")).shouldBeVisible();
-      await when.click("nav:maplibre-settings");
-      await then(get.elementByTestId("modal:debug")).shouldExist();
-      await then(get.elementByTestId("nav:menu-dropdown")).shouldNotExist();
-    });
+        await when.click("nav:menu");
+        await then(get.elementByTestId("nav:menu-dropdown")).shouldBeInViewport(1);
+        await when.click("nav:maplibre-settings");
+        await then(get.elementByTestId("modal:debug")).shouldExist();
+        await then(get.elementByTestId("nav:menu-dropdown")).shouldNotExist();
+      });
+    }
   });
 
   describe("export", () => {
