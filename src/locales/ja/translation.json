@@ -1,4 +1,5 @@
 {
+  "Menu": "メニュー",
   "{{label}} row {{row}} anchor": "{{label}} {{row}}行目 アンカー",
   "{{label}} row {{row}} X offset": "{{label}} {{row}}行目 Xオフセット",
   "{{label}} row {{row}} Y offset": "{{label}} {{row}}行目 Yオフセット",

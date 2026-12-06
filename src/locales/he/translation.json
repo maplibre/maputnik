@@ -1,4 +1,5 @@
 {
+  "Menu": "תפריט",
   "{{label}} row {{row}} anchor": "{{label}} שורה {{row}} עוגן",
   "{{label}} row {{row}} X offset": "{{label}} שורה {{row}} היסט X",
   "{{label}} row {{row}} Y offset": "{{label}} שורה {{row}} היסט Y",

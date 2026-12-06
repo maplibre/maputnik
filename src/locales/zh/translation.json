@@ -1,4 +1,5 @@
 {
+  "Menu": "菜单",
   "{{label}} row {{row}} anchor": "{{label}} 第 {{row}} 行锚点",
   "{{label}} row {{row}} X offset": "{{label}} 第 {{row}} 行 X 偏移",
   "{{label}} row {{row}} Y offset": "{{label}} 第 {{row}} 行 Y 偏移",

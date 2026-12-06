@@ -1,4 +1,5 @@
 {
+  "Menu": "Menü",
   "{{label}} row {{row}} anchor": "{{label}} satır {{row}} çapa",
   "{{label}} row {{row}} X offset": "{{label}} satır {{row}} X ofseti",
   "{{label}} row {{row}} Y offset": "{{label}} satır {{row}} Y ofseti",

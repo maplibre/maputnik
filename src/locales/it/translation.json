@@ -1,4 +1,5 @@
 {
+  "Menu": "Menu",
   "{{label}} row {{row}} anchor": "{{label}} riga {{row}} ancoraggio",
   "{{label}} row {{row}} X offset": "{{label}} riga {{row}} offset X",
   "{{label}} row {{row}} Y offset": "{{label}} riga {{row}} offset Y",

@@ -1,4 +1,5 @@
 {
+  "Menu": "Menü",
   "{{label}} row {{row}} anchor": "{{label}} Zeile {{row}} Anker",
   "{{label}} row {{row}} X offset": "{{label}} Zeile {{row}} X-Versatz",
   "{{label}} row {{row}} Y offset": "{{label}} Zeile {{row}} Y-Versatz",

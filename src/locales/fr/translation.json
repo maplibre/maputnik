@@ -1,4 +1,5 @@
 {
+  "Menu": "Menu",
   "{{label}} row {{row}} anchor": "{{label}} ligne {{row}} ancre",
   "{{label}} row {{row}} X offset": "{{label}} ligne {{row}} décalage X",
   "{{label}} row {{row}} Y offset": "{{label}} ligne {{row}} décalage Y",
