@@ -206,6 +206,7 @@ describe("layer editor", () => {
 
   test("opens the color picker to the left of its field in a right-to-left language", async () => {
     const bgId = await createBackground();
+    await when.showLanguageSelector();
     await when.select("maputnik-lang-select", "he");
     await when.click("layer-list-item:background:" + bgId);
     await when.openColorPicker("background-color");
@@ -686,6 +687,7 @@ describe("layer editor", () => {
     });
 
     test("opens inside the layer editor in a right-to-left language", async () => {
+      await when.showLanguageSelector();
       await when.select("maputnik-lang-select", "he");
       await when.click("skip-target-layer-editor");
       await then(get.layerOptionsMenuIsInsideLayerEditor()).shouldEqual(true);

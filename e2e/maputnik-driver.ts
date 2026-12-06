@@ -82,6 +82,12 @@ export class MaputnikDriver {
 
     modal: this.modalDriver.when,
 
+    showLanguageSelector: async () => {
+      if (!(await this.helper.get.elementByTestId("maputnik-lang-select").isVisible())) {
+        await this.helper.when.click("nav:menu");
+      }
+    },
+
     openSpritePicker: async (layerId = "symbols", fieldName = "icon-image") => {
       await this.helper.when.click(`layer-list-item:${layerId}`);
       await this.helper.when.scrollIntoView(`spec-field:${fieldName}`);
