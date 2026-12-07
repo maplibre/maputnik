@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
-vi.stubGlobal("window", { location: { port: "8000" } });
+const stubPageLocation = (protocol: string, host: string) => vi.stubGlobal("window", { location: { protocol, host } });
 
 // Avoid opening a real websocket in notifyLocalChanges().
 const wsInstances: any[] = [];
@@ -21,6 +21,27 @@ describe("ApiStyleStore", () => {
   beforeEach(() => {
     wsInstances.length = 0;
     vi.restoreAllMocks();
+    stubPageLocation("http:", "localhost:8000");
+  });
+
+  it("connects to the host and port the editor page was served from", async () => {
+    stubPageLocation("http:", "maps.example.com:8001");
+    const fetchMock = vi.fn(async () => okJson(["style-a"]) as any);
+    vi.stubGlobal("fetch", fetchMock);
+
+    await new ApiStyleStore({}).init();
+    expect(fetchMock).toHaveBeenCalledWith("http://maps.example.com:8001/styles", { mode: "cors" });
+    expect(wsInstances[0].url).toBe("ws://maps.example.com:8001/ws");
+  });
+
+  it("uses https and wss when the editor page is served over https", async () => {
+    stubPageLocation("https:", "maps.example.com");
+    const fetchMock = vi.fn(async () => okJson(["style-a"]) as any);
+    vi.stubGlobal("fetch", fetchMock);
+
+    await new ApiStyleStore({}).init();
+    expect(fetchMock).toHaveBeenCalledWith("https://maps.example.com/styles", { mode: "cors" });
+    expect(wsInstances[0].url).toBe("wss://maps.example.com/ws");
   });
 
   it("init fetches style ids and wires up local change notifications", async () => {
