@@ -42,6 +42,24 @@ describe("modals", () => {
       test("load from url", async () => {
         await then(get.styleFromLocalStorage()).shouldDeepNestedInclude(get.responseBody("example-style.json"));
       });
+
+      test("keeps the loaded url in the input when reopened, ready to reload", async () => {
+        await when.click("nav:open");
+        await then(get.elementByTestId("modal:open.url.input")).shouldHaveValue(get.exampleFileUrl());
+      });
+
+      test("keeps the loaded url after the dialog is closed", async () => {
+        await when.click("nav:open");
+        await when.modal.close("modal:open");
+        await when.click("nav:open");
+        await then(get.elementByTestId("modal:open.url.input")).shouldHaveValue(get.exampleFileUrl());
+      });
+    });
+
+    test("leaves the url input empty after opening a local file", async () => {
+      await when.chooseExampleFile();
+      await when.click("nav:open");
+      await then(get.elementByTestId("modal:open.url.input")).shouldHaveValue("");
     });
 
     describe("without the File System Access API", () => {

@@ -1,6 +1,7 @@
 ## main
 
 ### ✨ Features and improvements
+- Keep the last loaded style URL in the Open dialog, so a style edited elsewhere can be reloaded with one click.
 - Edit generated or promoted feature IDs for GeoJSON sources and promoted feature IDs for vector sources.
 - Add Polish to the language selector
 - Preview sprites in all sprite-backed dropdowns, including icon-image and pattern properties, with searchable names and keyboard selection
