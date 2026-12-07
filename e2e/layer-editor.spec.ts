@@ -533,12 +533,16 @@ describe("layer editor", () => {
   describe("layout", () => {
     test("text-font", async () => {
       await when.setStyle("font");
-      await when.collapseGroupInLayerEditor();
-      await when.collapseGroupInLayerEditor(1);
-      await when.collapseGroupInLayerEditor(2);
-      await when.clickWithin("spec-field:text-font", ".maputnik-autocomplete input");
-      await then(get.element(".maputnik-autocomplete-menu-item")).shouldBeVisible();
-      await then(get.element(".maputnik-autocomplete-menu-item")).shouldHaveLength(3);
+      await when.openTextFontList();
+      await then(get.textFontOptions()).shouldBeVisible();
+      await then(get.textFontOptions()).shouldHaveLength(3);
+    });
+
+    test("text-font lists the fonts from a Martin server's catalog", async () => {
+      await when.setStyle("martin_font");
+      await when.openTextFontList();
+      await then(get.textFontOptions()).shouldHaveLength(2);
+      await then(get.textFontOptions()).shouldHaveText("Noto Sans Regular");
     });
   });
 

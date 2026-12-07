@@ -41,6 +41,7 @@ export class MaputnikDriver {
         "geojson-raster-style.json",
         "rectangles-style.json",
         "example-style-with-fonts.json",
+        "example-style-with-martin-fonts.json",
         "example-style-with-zoom-7-and-center-0-51.json",
         "example-style-with-zoom-5-and-center-50-50.json",
         "access-token-style.json",
@@ -68,6 +69,11 @@ export class MaputnikDriver {
         method: "GET",
         url: "https://www.glyph-server.com/*",
         response: ["Font 1", "Font 2", "Font 3"],
+      });
+      await this.helper.given.interceptAndMockResponse({
+        method: "GET",
+        url: "https://martin.test/catalog",
+        response: { tiles: {}, fonts: { "Noto Sans Regular": {}, "Noto Sans Bold": {} } },
       });
       await this.helper.given.interceptAndMockResponse({
         method: "GET",
@@ -139,6 +145,7 @@ export class MaputnikDriver {
         | "layer"
         | "rectangles"
         | "font"
+        | "martin_font"
         | "zoom_7_center_0_51"
         | "access_tokens"
         | "grouped_layers"
@@ -155,6 +162,7 @@ export class MaputnikDriver {
         layer: "example-layer-style.json",
         rectangles: "rectangles-style.json",
         font: "example-style-with-fonts.json",
+        martin_font: "example-style-with-martin-fonts.json",
         zoom_7_center_0_51: "example-style-with-zoom-7-and-center-0-51.json",
         access_tokens: "access-token-style.json",
         grouped_layers: "grouped-layers-style.json",
@@ -209,6 +217,13 @@ export class MaputnikDriver {
 
     collapseGroupInLayerEditor: async (index = 0) => {
       await this.helper.get.element(".maputnik-layer-editor-group__button").nth(index).click();
+    },
+
+    openTextFontList: async () => {
+      await this.when.collapseGroupInLayerEditor();
+      await this.when.collapseGroupInLayerEditor(1);
+      await this.when.collapseGroupInLayerEditor(2);
+      await this.helper.when.clickWithin("spec-field:text-font", ".maputnik-autocomplete input");
     },
 
     /** Expands/collapses a layer-editor group by its title, e.g. "Paint properties". */
@@ -425,6 +440,8 @@ export class MaputnikDriver {
     isMac: () => isMac,
 
     spriteOptions: () => this.helper.get.element(".maputnik-sprite-option"),
+
+    textFontOptions: () => this.helper.get.element(".maputnik-autocomplete-menu-item"),
 
     colorPicker: () => this.helper.get.element(".chrome-picker"),
 
