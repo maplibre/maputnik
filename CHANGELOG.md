@@ -20,6 +20,7 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
+- Connect Maputnik Desktop's editor to the host it was opened from instead of `localhost`, so `--watch` and saving work when the desktop server runs on another machine.
 - Keep the color picker within the viewport when opening it near an edge, scrolling, or resizing.
 - Open the color picker when clicking a color field's swatch, not only its text input.
 - Apply layer renames when pressing Enter or leaving the ID field to avoid validating and saving the style on every keystroke.

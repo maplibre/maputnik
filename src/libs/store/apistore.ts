@@ -16,10 +16,9 @@ export class ApiStyleStore implements IStyleStore {
 
   constructor(opts: ApiStyleStoreOptions) {
     this.onLocalStyleChange = opts.onLocalStyleChange || (() => {});
-    const port = window.location.port;
-    const host = "localhost";
-    this.localUrl = `http://${host}:${port}`;
-    this.websocketUrl = `ws://${host}:${port}/ws`;
+    const {protocol, host} = window.location;
+    this.localUrl = `${protocol}//${host}`;
+    this.websocketUrl = `${protocol === "https:" ? "wss:" : "ws:"}//${host}/ws`;
     this.init = this.init.bind(this);
   }
 
