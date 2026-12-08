@@ -41,7 +41,7 @@ export class MaputnikDriver {
         "geojson-raster-style.json",
         "rectangles-style.json",
         "example-style-with-fonts.json",
-        "example-style-with-martin-fonts.json",
+        "example-style-with-fonts-without-extension.json",
         "example-style-with-zoom-7-and-center-0-51.json",
         "example-style-with-zoom-5-and-center-50-50.json",
         "access-token-style.json",
@@ -72,7 +72,7 @@ export class MaputnikDriver {
       });
       await this.helper.given.interceptAndMockResponse({
         method: "GET",
-        url: "https://martin.test/catalog",
+        url: "https://glyphs-without-extension.test/catalog",
         response: { tiles: {}, fonts: { "Noto Sans Regular": {}, "Noto Sans Bold": {} } },
       });
       await this.helper.given.interceptAndMockResponse({
@@ -145,7 +145,7 @@ export class MaputnikDriver {
         | "layer"
         | "rectangles"
         | "font"
-        | "martin_font"
+        | "font_without_extension"
         | "zoom_7_center_0_51"
         | "access_tokens"
         | "grouped_layers"
@@ -162,7 +162,7 @@ export class MaputnikDriver {
         layer: "example-layer-style.json",
         rectangles: "rectangles-style.json",
         font: "example-style-with-fonts.json",
-        martin_font: "example-style-with-martin-fonts.json",
+        font_without_extension: "example-style-with-fonts-without-extension.json",
         zoom_7_center_0_51: "example-style-with-zoom-7-and-center-0-51.json",
         access_tokens: "access-token-style.json",
         grouped_layers: "grouped-layers-style.json",

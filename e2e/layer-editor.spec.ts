@@ -538,8 +538,8 @@ describe("layer editor", () => {
       await then(get.textFontOptions()).shouldHaveLength(3);
     });
 
-    test("text-font lists the fonts from a Martin server's catalog", async () => {
-      await when.setStyle("martin_font");
+    test("text-font lists the fonts for a glyph URL without a file extension", async () => {
+      await when.setStyle("font_without_extension");
       await when.openTextFontList();
       await then(get.textFontOptions()).shouldHaveLength(2);
       await then(get.textFontOptions()).shouldHaveText("Noto Sans Regular");

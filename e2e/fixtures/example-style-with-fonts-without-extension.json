@@ -23,7 +23,7 @@
         }
     }
   },
-  "glyphs": "https://martin.test/font/{fontstack}/{range}",
+  "glyphs": "https://glyphs-without-extension.test/font/{fontstack}/{range}",
   "layers": [
     {
       "id": "label",

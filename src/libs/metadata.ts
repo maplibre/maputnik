@@ -22,10 +22,10 @@ export async function downloadGlyphsMetadata(urlTemplate: string): Promise<strin
 
   const urlObj = new URL(urlTemplate);
 
-  // Martin serves glyphs without a .pbf extension and lists its fonts in /catalog
-  const martinPathPart = "/font/" + encodeURIComponent("{fontstack}") + "/" + encodeURIComponent("{range}");
-  if(urlObj.pathname.endsWith(martinPathPart)) {
-    urlObj.pathname = urlObj.pathname.slice(0, -martinPathPart.length) + "/catalog";
+  // Glyph servers without a .pbf extension, such as Martin, list their fonts in /catalog
+  const noExtensionPathPart = "/font/" + encodeURIComponent("{fontstack}") + "/" + encodeURIComponent("{range}");
+  if(urlObj.pathname.endsWith(noExtensionPathPart)) {
+    urlObj.pathname = urlObj.pathname.slice(0, -noExtensionPathPart.length) + "/catalog";
     const catalog = await loadJSON<{fonts?: Record<string, unknown>}>(urlObj.toString(), {});
     return Object.keys(catalog.fonts ?? {});
   }
