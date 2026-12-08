@@ -21,7 +21,7 @@ import maputnikLogo from "maputnik-design/logos/logo-color.svg?inline";
 import { withTranslation, type WithTranslation } from "react-i18next";
 import { supportedLanguages } from "../i18n";
 import type { OnStyleChangedCallback } from "../libs/definitions";
-import { calculateVisibleToolbarCount } from "./toolbarLayout";
+import { calculateVisibleToolbarCount } from "../libs/toolbarLayout";
 
 // This is required because of <https://stackoverflow.com/a/49846426>, there isn't another way to detect support that I'm aware of.
 const browser = detect();

@@ -282,6 +282,8 @@ export class PlaywrightHelper {
   };
 
   public when = {
+    setViewportSize: (width: number, height: number) => this.page.setViewportSize({ width, height }),
+
     visit: async (url: string) => {
       // Snapshot coverage before navigating, since a full page load resets it.
       await recordCoverageChunk(this.page);
