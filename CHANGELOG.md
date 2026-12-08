@@ -20,6 +20,7 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
+- Write a hex color from the color picker when the color is fully opaque, so setting alpha back to 1 returns to hex instead of `rgba(…, 1)`.
 - Connect Maputnik Desktop's editor to the host it was opened from instead of `localhost`, so `--watch` and saving work when the desktop server runs on another machine.
 - Keep the color picker within the viewport when opening it near an edge, scrolling, or resizing.
 - Open the color picker when clicking a color field's swatch, not only its text input.

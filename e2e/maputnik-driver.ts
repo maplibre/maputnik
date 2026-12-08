@@ -385,6 +385,11 @@ export class MaputnikDriver {
       await this.helper.get.elementByTestId("spec-field:" + fieldName).locator(".maputnik-color").click();
     },
 
+    /** Types into one of the open color picker's channel fields, such as "r" or "a". */
+    setColorPickerChannel: async (channel: string, value: string) => {
+      await this.helper.get.element(".chrome-picker").getByLabel(channel, { exact: true }).fill(value);
+    },
+
     clickColorSwatch: async (fieldName: string) => {
       await this.helper.get.elementByTestId("spec-field:" + fieldName).locator(".maputnik-color-swatch").click();
     },
