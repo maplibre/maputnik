@@ -20,7 +20,8 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
-- List the fonts of a Martin glyph server (`/font/{fontstack}/{range}`) in `text-font` by reading Martin's `/catalog`.
+- List the fonts in `text-font` for a glyph URL without a file extension, such as `/font/{fontstack}/{range}`, by reading the server's `/catalog`.
+- Connect Maputnik Desktop's editor to the host it was opened from instead of `localhost`, so `--watch` and saving work when the desktop server runs on another machine.
 - Keep the color picker within the viewport when opening it near an edge, scrolling, or resizing.
 - Open the color picker when clicking a color field's swatch, not only its text input.
 - Apply layer renames when pressing Enter or leaving the ID field to avoid validating and saving the style on every keystroke.
