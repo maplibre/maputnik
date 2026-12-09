@@ -18,6 +18,7 @@
 - Add a "Line metrics" checkbox to GeoJSON sources, which `line-gradient` needs to render
 - Add a "Use current map view" button to the style settings modal that fills center, zoom, bearing and pitch from the map
 - Build the layer options menu with `downshift` instead of `react-aria-menubutton`; the menu now closes after an action, and "Move layer up" and "Move layer down" are now disabled for the first and last layer
+- The debug modal is now called "Maplibre Settings" and is accessible from a responsive toolbar overflow menu next to the Maputnik logo that moves lower-priority buttons into the top bar as screen width increases
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes

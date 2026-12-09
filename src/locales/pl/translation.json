@@ -1,4 +1,6 @@
 {
+  "Maplibre Settings": "Ustawienia Maplibre",
+  "Menu": "Menu",
   "{{label}} row {{row}} anchor": "{{label}} wiersz {{row}} kotwica",
   "{{label}} row {{row}} X offset": "{{label}} wiersz {{row}} przesunięcie X",
   "{{label}} row {{row}} Y offset": "{{label}} wiersz {{row}} przesunięcie Y",

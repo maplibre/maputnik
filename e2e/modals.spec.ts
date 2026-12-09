@@ -1,4 +1,4 @@
-import { test, expect, describe, beforeEach } from "./utils/fixtures";
+import { test, describe, beforeEach } from "./utils/fixtures";
 import { MaputnikDriver } from "./maputnik-driver";
 import tokens from "../src/config/tokens.json" with { type: "json" };
 
@@ -111,6 +111,46 @@ describe("modals", () => {
       await when.setStyle("mbgljs_renderer");
       await when.typeKeys("!");
       await then(get.elementByTestId("modal:debug.max-zoom")).shouldBeVisible();
+    });
+  });
+
+  describe("maplibre settings and responsive toolbar menu", () => {
+    beforeEach(async () => {
+      await when.setStyle("zoom_7_center_0_51");
+    });
+
+    test("shows all toolbar buttons on wide screens and opens Maplibre Settings directly", async () => {
+      await when.setViewportSize(1600, 720);
+      await then(get.elementByTestId("nav:menu")).shouldNotExist();
+      await when.click("nav:maplibre-settings");
+      await then(get.elementByTestId("modal:debug")).shouldExist();
+      await then(get.element(".maputnik-modal-header-title")).shouldHaveText("Maplibre Settings");
+    });
+
+    test("moves lower-priority buttons into the overflow menu at 800px", async () => {
+      await when.setViewportSize(800, 720);
+      await then(get.elementByTestId("nav:menu")).shouldBeVisible();
+      await then(get.elementByTestId("nav:open")).shouldBeVisible();
+      await then(get.elementByTestId("nav:maplibre-settings")).shouldNotExist();
+
+      await when.click("nav:menu");
+      await then(get.elementByTestId("nav:menu-dropdown")).shouldBeInViewport(1);
+      await when.click("nav:maplibre-settings");
+      await then(get.elementByTestId("modal:debug")).shouldExist();
+      await then(get.elementByTestId("nav:menu-dropdown")).shouldNotExist();
+    });
+
+    test("moves lower-priority buttons into the overflow menu at 390px", async () => {
+      await when.setViewportSize(390, 720);
+      await then(get.elementByTestId("nav:menu")).shouldBeVisible();
+      await then(get.elementByTestId("nav:open")).shouldBeVisible();
+      await then(get.elementByTestId("nav:maplibre-settings")).shouldNotExist();
+
+      await when.click("nav:menu");
+      await then(get.elementByTestId("nav:menu-dropdown")).shouldBeInViewport(1);
+      await when.click("nav:maplibre-settings");
+      await then(get.elementByTestId("modal:debug")).shouldExist();
+      await then(get.elementByTestId("nav:menu-dropdown")).shouldNotExist();
     });
   });
 
@@ -635,7 +675,7 @@ describe("modals", () => {
       await then(get.inputValue("modal:settings.maputnik:renderer")).shouldEqual("mlgljs");
 
       const request = await when.waitForResponse("tileRequest");
-      expect(request.url()).toContain(
+      await then(request.url()).shouldInclude(
         `https://api.maptiler.com/tiles/v3-openmaptiles/tiles.json?key=${tokens.openmaptiles}`
       );
     });
