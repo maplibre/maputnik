@@ -1,6 +1,7 @@
 ## main
 
 ### ✨ Features and improvements
+- Keep the last loaded style URL in the Open dialog, so a style edited elsewhere can be reloaded with one click.
 - Edit generated or promoted feature IDs for GeoJSON sources and promoted feature IDs for vector sources.
 - Add Polish to the language selector
 - Preview sprites in all sprite-backed dropdowns, including icon-image and pattern properties, with searchable names and keyboard selection
@@ -21,6 +22,8 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
+- Write a hex color from the color picker when the color is fully opaque, so setting alpha back to 1 returns to hex instead of `rgba(…, 1)`.
+- Connect Maputnik Desktop's editor to the host it was opened from instead of `localhost`, so `--watch` and saving work when the desktop server runs on another machine.
 - Keep the color picker within the viewport when opening it near an edge, scrolling, or resizing.
 - Open the color picker when clicking a color field's swatch, not only its text input.
 - Apply layer renames when pressing Enter or leaving the ID field to avoid validating and saving the style on every keystroke.

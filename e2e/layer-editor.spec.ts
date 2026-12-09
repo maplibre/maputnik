@@ -180,6 +180,26 @@ describe("layer editor", () => {
       });
     });
 
+    describe("with a translucent color in the picker", () => {
+      beforeEach(async () => {
+        await when.setColorValue("background-color", "rgba(255, 0, 0, 0.5)");
+      });
+
+      test("writes a hex color once the picker's alpha is back to 1", async () => {
+        await when.setColorPickerChannel("a", "1");
+        await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+          layers: [{ id: "background:" + bgId, paint: { "background-color": "#ff0000" } }],
+        });
+      });
+
+      test("writes an rgba color while the picker's alpha is below 1", async () => {
+        await when.setColorPickerChannel("a", "0.25");
+        await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({
+          layers: [{ id: "background:" + bgId, paint: { "background-color": "rgba(255, 0, 0, 0.25)" } }],
+        });
+      });
+    });
+
     test("typing a hex value updates the paint color", async () => {
       await when.setColorValue("background-color", "#ff0000");
       await then(get.styleFromLocalStorage()).shouldDeepNestedInclude({

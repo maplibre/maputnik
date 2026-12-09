@@ -7,6 +7,7 @@ const viewportMargin = 8;
 
 function formatColor(color: ColorResult): string {
   const rgb = color.rgb;
+  if (rgb.a === 1) return color.hex;
   return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${rgb.a})`;
 }
 
