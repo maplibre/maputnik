@@ -9,8 +9,9 @@ import "ol/ol.css";
 import {apply} from "ol-mapbox-style";
 import {Map, View, Overlay} from "ol";
 
-import {toLonLat} from "ol/proj";
+import {fromLonLat, toLonLat} from "ol/proj";
 import type {StyleSpecification} from "maplibre-gl";
+import {formatMapHash, parseMapHash} from "../libs/map-hash";
 
 
 function renderCoords (coords: string[]) {
@@ -27,6 +28,14 @@ function renderCoords (coords: string[]) {
 type MapOpenLayersInternalProps = {
   onDataChange?(...args: unknown[]): unknown
   mapStyle: object
+  mapView?: {
+    zoom: number
+    center: {
+      lng: number
+      lat: number
+    }
+    _from: "map" | "app"
+  }
   accessToken?: string
   style?: object
   onLayerSelect(layerId: string): void
@@ -80,7 +89,30 @@ class MapOpenLayersInternal extends React.Component<MapOpenLayersInternalProps, 
         this.props.replaceAccessTokens(this.props.mapStyle)
       );
     }
+    if (
+      this.map &&
+      this.props.mapView &&
+      this.props.mapView !== prevProps.mapView &&
+      this.props.mapView._from === "app"
+    ) {
+      const view = this.map.getView();
+      view.setCenter(fromLonLat([this.props.mapView.center.lng, this.props.mapView.center.lat]));
+      view.setZoom(this.props.mapView.zoom);
+    }
   }
+
+  componentWillUnmount() {
+    window.removeEventListener("hashchange", this.onHashChange);
+  }
+
+  onHashChange = () => {
+    if (!this.map) return;
+    const parsed = parseMapHash(window.location.hash);
+    if (!parsed) return;
+    const view = this.map.getView();
+    view.setCenter(fromLonLat([parsed.lng, parsed.lat]));
+    view.setZoom(parsed.zoom);
+  };
 
   componentDidMount() {
     this.overlay = new Overlay({
@@ -92,12 +124,13 @@ class MapOpenLayersInternal extends React.Component<MapOpenLayersInternalProps, 
       },
     });
 
+    const parsedHash = parseMapHash(window.location.hash);
     const map = new Map({
       target: this.container!,
       overlays: [this.overlay],
       view: new View({
-        zoom: 1,
-        center: [180, -90],
+        zoom: parsedHash ? parsedHash.zoom : 1,
+        center: parsedHash ? fromLonLat([parsedHash.lng, parsedHash.lat]) : [180, -90],
       })
     });
 
@@ -113,7 +146,13 @@ class MapOpenLayersInternal extends React.Component<MapOpenLayersInternalProps, 
 
     const onMoveEnd = () => {
       const zoom = map.getView().getZoom();
-      const center = toLonLat(map.getView().getCenter()!);
+      const rawCenter = map.getView().getCenter();
+      if (zoom === undefined || !rawCenter) return;
+      const center = toLonLat(rawCenter);
+      const nextHash = formatMapHash(zoom, center[1], center[0]);
+      if (window.location.hash !== nextHash) {
+        window.history.replaceState(window.history.state, "", nextHash);
+      }
 
       this.props.onChange({
         zoom,
@@ -121,11 +160,13 @@ class MapOpenLayersInternal extends React.Component<MapOpenLayersInternalProps, 
           lng: center[0],
           lat: center[1],
         },
+        _from: "map",
       });
     };
 
     onMoveEnd();
     map.on("moveend", onMoveEnd);
+    window.addEventListener("hashchange", this.onHashChange);
 
     map.on("postrender", (_e) => {
       const center = toLonLat(map.getView().getCenter()!);
