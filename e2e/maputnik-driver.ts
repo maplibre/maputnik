@@ -72,8 +72,8 @@ export class MaputnikDriver {
       });
       await this.helper.given.interceptAndMockResponse({
         method: "GET",
-        url: "https://glyphs-without-extension.test/catalog",
-        response: { tiles: {}, fonts: { "Noto Sans Regular": {}, "Noto Sans Bold": {} } },
+        url: "https://glyphs-without-extension.test/font.json",
+        response: ["Noto Sans Regular", "Noto Sans Bold"],
       });
       await this.helper.given.interceptAndMockResponse({
         method: "GET",
