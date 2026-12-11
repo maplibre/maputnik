@@ -88,6 +88,12 @@ export class MaputnikDriver {
 
     modal: this.modalDriver.when,
 
+    showLanguageSelector: async () => {
+      if (!(await this.helper.get.elementByTestId("maputnik-lang-select").isVisible())) {
+        await this.helper.when.click("nav:menu");
+      }
+    },
+
     openSpritePicker: async (layerId = "symbols", fieldName = "icon-image") => {
       await this.helper.when.click(`layer-list-item:${layerId}`);
       await this.helper.when.scrollIntoView(`spec-field:${fieldName}`);
@@ -179,9 +185,9 @@ export class MaputnikDriver {
 
       await this.helper.when.visit(url.toString());
 
-      const toolbarLink = this.helper.get.elementByTestId("toolbar:link");
-      await toolbarLink.scrollIntoViewIfNeeded();
-      await this.then(toolbarLink).shouldBeVisible();
+      const toolbarOpen = this.helper.get.elementByTestId("nav:open");
+      await toolbarOpen.scrollIntoViewIfNeeded();
+      await this.then(toolbarOpen).shouldBeVisible();
     },
 
     openASecondStyleWithDifferentZoomAndCenter: async () => {
@@ -398,6 +404,11 @@ export class MaputnikDriver {
 
     openColorPicker: async (fieldName: string) => {
       await this.helper.get.elementByTestId("spec-field:" + fieldName).locator(".maputnik-color").click();
+    },
+
+    /** Types into one of the open color picker's channel fields, such as "r" or "a". */
+    setColorPickerChannel: async (channel: string, value: string) => {
+      await this.helper.get.element(".chrome-picker").getByLabel(channel, { exact: true }).fill(value);
     },
 
     clickColorSwatch: async (fieldName: string) => {

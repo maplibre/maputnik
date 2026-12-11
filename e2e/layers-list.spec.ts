@@ -47,6 +47,10 @@ describe("layers list", () => {
       });
     });
 
+    test("should title the layer name with the layer id", async () => {
+      await expect(get.elementByTestId("layer-list-item:" + id + ":name")).toHaveAttribute("title", id);
+    });
+
     test("should title the visibility button with the action it performs", async () => {
       const key = "layer-list-item:" + id + ":toggle-visibility";
       // A visible layer is about to be hidden, and a hidden one to be shown.

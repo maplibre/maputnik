@@ -1,4 +1,5 @@
 {
+  "Menu": "Menu",
   "{{label}} row {{row}} anchor": "{{label}} ligne {{row}} ancre",
   "{{label}} row {{row}} X offset": "{{label}} ligne {{row}} décalage X",
   "{{label}} row {{row}} Y offset": "{{label}} ligne {{row}} décalage Y",
@@ -48,7 +49,6 @@
   "Data Sources": "Sources de données",
   "Data Sources modal": "Sources de données (modale)",
   "Data value": "Valeur des données",
-  "Debug": "Déboguer",
   "Debug modal": "Déboguer (modale)",
   "Decrease the pitch by 10 degrees.": "Diminuer l'inclinaison de 10 degrés.",
   "Decrease the rotation by 15 degrees.": "Diminuer l'angle de rotation de 15 degrés.",
@@ -125,6 +125,7 @@
   "LocationIQ Access Token": "Jeton d'accès LocationIQ",
   "Map": "Carte",
   "Map view": "Vue de la carte",
+  "Maplibre Settings": "Paramètres Maplibre",
   "MapTiler Access Token": "Jeton d'accès MapTiler",
   "Maputnik on GitHub": "Maputnik sur GitHub",
   "Max Zoom": "Zoom max",

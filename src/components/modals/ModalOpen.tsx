@@ -112,7 +112,7 @@ class ModalOpenInternal extends React.Component<ModalOpenInternalProps, ModalOpe
         const mapStyle = ensureStyleValidity(body);
         console.log("Loaded style ", mapStyle.id);
         this.props.onStyleOpen(mapStyle);
-        this.onOpenToggle();
+        this.onOpenToggle(styleUrl);
       })
       .catch((err) => {
         this.setState({
@@ -200,9 +200,9 @@ class ModalOpenInternal extends React.Component<ModalOpenInternalProps, ModalOpe
     reader.onerror = e => console.log(e.target);
   };
 
-  onOpenToggle() {
+  onOpenToggle(styleUrl = "") {
     this.setState({
-      styleUrl: "",
+      styleUrl,
       isDragOver: false,
     });
     this.clearError();
@@ -274,7 +274,7 @@ class ModalOpenInternal extends React.Component<ModalOpenInternalProps, ModalOpe
         <Modal
           data-wd-key="modal:open"
           isOpen={this.props.isOpen}
-          onOpenToggle={() => this.onOpenToggle()}
+          onOpenToggle={() => this.onOpenToggle(this.state.styleUrl)}
           title={t("Open Style")}
         >
           {errorElement}

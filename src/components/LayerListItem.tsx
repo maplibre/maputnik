@@ -24,7 +24,11 @@ const DraggableLabel: React.FC<DraggableLabelProps> = (props) => {
       type={props.layerType}
       style={{ width: "1em", height: "1em", verticalAlign: "middle" }}
     />
-    <button className="maputnik-layer-list-item-id">
+    <button
+      className="maputnik-layer-list-item-id"
+      title={props.layerId}
+      data-wd-key={"layer-list-item:" + props.layerId + ":name"}
+    >
       {props.layerId}
     </button>
   </div>;
@@ -146,7 +150,6 @@ export const LayerListItem = React.forwardRef<HTMLLIElement, LayerListItemProps>
         dragAttributes={attributes}
         dragListeners={listeners}
       />
-      <span style={{ flexGrow: 1 }} />
       <IconAction
         wdKey={"layer-list-item:" + props.layerId + ":delete"}
         action={"delete"}

@@ -1,4 +1,5 @@
 {
+  "Menu": "메뉴",
   "{{label}} row {{row}} anchor": "{{label}} {{row}}행 앵커",
   "{{label}} row {{row}} X offset": "{{label}} {{row}}행 X 오프셋",
   "{{label}} row {{row}} Y offset": "{{label}} {{row}}행 Y 오프셋",
@@ -48,7 +49,6 @@
   "Data Sources": "데이터 소스",
   "Data Sources modal": "데이터 소스 모달",
   "Data value": "데이터 값",
-  "Debug": "디버그",
   "Debug modal": "디버그 모달",
   "Decrease the pitch by 10 degrees.": "경사각을 10도 감소시킵니다.",
   "Decrease the rotation by 15 degrees.": "회전을 15도 감소시킵니다.",
@@ -125,6 +125,7 @@
   "LocationIQ Access Token": "LocationIQ 액세스 토큰",
   "Map": "맵",
   "Map view": "맵 뷰",
+  "Maplibre Settings": "Maplibre 설정",
   "MapTiler Access Token": "MapTiler 액세스 토큰",
   "Maputnik on GitHub": "GitHub의 Maputnik",
   "Max Zoom": "최대 줌",

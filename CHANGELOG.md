@@ -1,6 +1,7 @@
 ## main
 
 ### ✨ Features and improvements
+- Keep the last loaded style URL in the Open dialog, so a style edited elsewhere can be reloaded with one click.
 - Edit generated or promoted feature IDs for GeoJSON sources and promoted feature IDs for vector sources.
 - Add Polish to the language selector
 - Preview sprites in all sprite-backed dropdowns, including icon-image and pattern properties, with searchable names and keyboard selection
@@ -17,10 +18,13 @@
 - Add a "Line metrics" checkbox to GeoJSON sources, which `line-gradient` needs to render
 - Add a "Use current map view" button to the style settings modal that fills center, zoom, bearing and pitch from the map
 - Build the layer options menu with `downshift` instead of `react-aria-menubutton`; the menu now closes after an action, and "Move layer up" and "Move layer down" are now disabled for the first and last layer
+- The debug modal is now called "Maplibre Settings" and is accessible from a responsive toolbar overflow menu next to the Maputnik logo that moves lower-priority buttons into the top bar as screen width increases
+- Layer names in the layer list use the full width of the list, so widening it shows more of a long name, and show the full name on hover
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
-- List the fonts in `text-font` for a glyph URL without a file extension, such as `/font/{fontstack}/{range}`, by reading the server's `/catalog`.
+- List the fonts in `text-font` for a glyph URL without a file extension, such as `/font/{fontstack}/{range}`, by reading `/font.json`.
+- Write a hex color from the color picker when the color is fully opaque, so setting alpha back to 1 returns to hex instead of `rgba(…, 1)`.
 - Connect Maputnik Desktop's editor to the host it was opened from instead of `localhost`, so `--watch` and saving work when the desktop server runs on another machine.
 - Keep the color picker within the viewport when opening it near an edge, scrolling, or resizing.
 - Open the color picker when clicking a color field's swatch, not only its text input.
