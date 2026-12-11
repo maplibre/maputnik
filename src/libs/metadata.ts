@@ -23,11 +23,12 @@ export async function downloadGlyphsMetadata(urlTemplate: string): Promise<strin
   // Special handling because Tileserver GL serves the fontstacks metadata differently
   // https://github.com/klokantech/tileserver-gl/pull/104#issuecomment-274444087
   const urlObj = new URL(urlTemplate);
-  const normPathPart = "/" + encodeURIComponent("{fontstack}") + "/" + encodeURIComponent("{range}") + ".pbf";
-  if(urlObj.pathname === normPathPart) {
+  const normPathPart = "/" + encodeURIComponent("{fontstack}") + "/" + encodeURIComponent("{range}");
+  if(urlObj.pathname === normPathPart + ".pbf") {
     urlObj.pathname = "/fontstacks.json";
   } else {
-    urlObj.pathname = urlObj.pathname!.replace(normPathPart, ".json");
+    // The .pbf extension is optional: /font/{fontstack}/{range} becomes /font.json
+    urlObj.pathname = urlObj.pathname!.replace(new RegExp(normPathPart + "(\\.pbf)?"), ".json");
   }
   const url = urlObj.toString();
   const fonts = await loadJSON(url, [] as string[]);
