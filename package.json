@@ -141,7 +141,7 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
     "uuid": "^14.0.3",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vite-plugin-istanbul": "^9.0.1",
     "vitest": "^5.1.2"
   }
