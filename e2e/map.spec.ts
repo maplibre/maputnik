@@ -1,4 +1,4 @@
-import { beforeEach, describe, test } from "./utils/fixtures";
+import { beforeEach, describe, expect, test } from "./utils/fixtures";
 import { MaputnikDriver } from "./maputnik-driver";
 
 describe("map", () => {
@@ -62,6 +62,23 @@ describe("map", () => {
       await then(get.elementByTestId("feature-layer-popup")).shouldNotExist();
       await when.clickCenter("maplibre:map");
       await then(get.elementByTestId("feature-layer-popup")).shouldBeVisible();
+    });
+  });
+
+  describe("openlayers renderer", () => {
+    test("should update url hash on zoom", async ({ page }) => {
+      await when.click("nav:settings");
+      await when.select("modal:settings.maputnik:renderer", "ol");
+      await when.click("modal:settings.close-modal");
+
+      await expect(page.locator(".maputnik-ol")).toBeVisible();
+      await expect.poll(() => get.locationHash().get()).toMatch(/^#\d+(\.\d+)?\/-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/);
+      const initialHash = await get.locationHash().get();
+
+      await page.locator(".ol-zoom-in").click();
+
+      await expect.poll(() => get.locationHash().get()).not.toBe(initialHash);
+      await expect.poll(() => get.locationHash().get()).toMatch(/^#\d+(\.\d+)?\/-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/);
     });
   });
 });
