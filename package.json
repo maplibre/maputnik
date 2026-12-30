@@ -137,7 +137,7 @@
     "sass": "^2.3.0",
     "stylelint": "^18.3.0",
     "stylelint-config-recommended-scss": "^18.0.0",
-    "stylelint-scss": "^7.5.0",
+    "stylelint-scss": "^7.6.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",
     "uuid": "^14.0.3",
